@@ -179,9 +179,10 @@ body.tutor #hear{display:none}
   <button class="big" id="newLesson">Start a lesson (tutor)</button>
   <div class="small">Student? Type your code:</div>
   <div class="codebox">
-    <input class="codein" id="codeIn" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false">
+    <input class="codein" id="codeIn" maxlength="4" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go">
     <button class="big alt" id="codeGo">Go</button>
   </div>
+  <div class="small" id="codeHint" style="min-height:1.5em;color:var(--red)"></div>
 </div>
 
 <div class="overlay hide" id="start">
@@ -455,11 +456,20 @@ function enterTutor(){
     await T.endRoom(); sessionStorage.removeItem("tutor-"+room); fatal("Lesson ended","The room has been closed and its data deleted.","New lesson");
   };
 }
+let joining=false;
 async function joinByCode(c){
   c=(c||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
-  if(c.length!==4){$("codeIn").focus();return;}
-  if(!(await T.roomExists(c))){fatal("Lesson not found","Check the code or ask your tutor for the link again.","Back");return;}
-  room=c; history.replaceState(null,"","?room="+c); enterStudent();
+  const hint=$("codeHint");
+  if(joining)return;
+  if(c.length!==4){hint.textContent="Type the 4 letters from your tutor.";$("codeIn").focus();return;}
+  joining=true; hint.textContent=""; $("codeGo").textContent="..."; $("codeGo").disabled=true;
+  try{
+    const ok=await Promise.race([T.roomExists(c),new Promise((_,rej)=>setTimeout(()=>rej(new Error("timeout")),10000))]);
+    if(!ok){hint.textContent="Code not found. Check the letters and try again.";return;}
+    room=c; history.replaceState(null,"","?room="+c); enterStudent();
+  }catch(e){
+    hint.textContent="Can't reach the lesson. Check your internet and try again.";
+  }finally{joining=false;$("codeGo").textContent="Go";$("codeGo").disabled=false;}
 }
 async function boot(){
   try{T=FIREBASE_CONFIG?await firebaseTransport(FIREBASE_CONFIG):localTransport();}
@@ -468,7 +478,10 @@ async function boot(){
   const q=new URLSearchParams(location.search).get("room");
   if(q){
     const c=q.toUpperCase().replace(/[^A-Z0-9]/g,"");
-    if(!(await T.roomExists(c))){fatal("Lesson not found","This lesson link has finished or is wrong. Ask your tutor for a new one.","Back");return;}
+    let ok=false;
+    try{ok=await Promise.race([T.roomExists(c),new Promise((_,rej)=>setTimeout(()=>rej(new Error("timeout")),10000))]);}
+    catch(e){fatal("Can't reach the lesson","Check your internet connection, then try the link again.","Try again");return;}
+    if(!ok){fatal("Lesson not found","This lesson link has finished or is wrong. Ask your tutor for a new one.","Back");return;}
     room=c;
     if(sessionStorage.getItem("tutor-"+c))enterTutor(); else enterStudent();
   }
@@ -480,6 +493,7 @@ $("newLesson").onclick=async()=>{
 };
 $("chips").addEventListener("click",e=>{const c=e.target.closest(".chip");if(role!=="tutor"||!c||c.classList.contains("ok"))return;T.sendAction({t:"target",word:+c.dataset.i});});
 $("codeGo").onclick=()=>joinByCode($("codeIn").value);
+$("codeIn").addEventListener("input",()=>{$("codeHint").textContent="";if($("codeIn").value.replace(/[^A-Za-z0-9]/g,"").length===4)joinByCode($("codeIn").value);});
 $("codeIn").addEventListener("keydown",e=>{if(e.key==="Enter")joinByCode($("codeIn").value);});
 $("go").onclick=()=>{$("start").classList.add("hide");T.setPresence();T.onAction(applyAction);startGame();};
 $("retry").onclick=()=>{$("over").classList.add("hide");startGame();};
