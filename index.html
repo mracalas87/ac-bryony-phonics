@@ -162,6 +162,12 @@ body.tutor .legend{display:none}
 .tile.v{background:#FFE7A8;color:#4A3500;border-color:#DDB43C}
 .tile.c{background:#FFD9E0;color:#4A1020;border-color:#E59AAB}
 .tile.d{background:#CFE9C9;color:#1B3F14;border-color:#8DBF83}
+/* split digraph tile: two letters with a gap that fits a card */
+.tile.split{background:none;border:0;box-shadow:none;padding:0;min-width:0;cursor:default;gap:0}
+.tile.split .sd{display:flex;align-items:center;justify-content:center;min-width:clamp(2.8rem,calc(12*var(--u)),5.2rem);height:100%;box-sizing:border-box;border:3px solid #DDB43C;background:#FFE7A8;color:#4A3500;border-radius:6px;box-shadow:0 5px 0 rgba(60,40,20,.22);padding:0 .3em;cursor:grab}
+.tile.split .sgap{width:clamp(4.2rem,calc(17*var(--u)),7.4rem);height:100%;box-sizing:border-box;border:3px dashed #DDB43C;border-radius:6px;background:rgba(255,231,168,.3);margin:0 -2px}
+#board .tile.split{pointer-events:none}
+#board .tile.split .sd,#board .tile.split .tx{pointer-events:auto}
 #tableBar{display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap;flex:none}
 #tray{flex:none;background:#EAF5FC;border:4px solid var(--edge);border-radius:14px;padding:6px 8px;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;min-height:clamp(3.2rem,calc(12*var(--u)),5.4rem)}
 #tray .tile{position:relative;transform:none;left:auto;top:auto;transition:none}
@@ -605,9 +611,13 @@ function showScreen(name){
 }
 function placeEl(id){const t=tiles[id],el=els[id];if(!t||!el)return;el.style.left=(t.x*100)+"%";el.style.top=(t.y*100)+"%";}
 function updateHint(){$("boardHint").style.display=Object.keys(els).length?"none":"flex";}
+function fillTile(el,txt){
+  if(txt.includes("_")){const q=txt.split("_");el.classList.add("split");el.innerHTML='<span class="sd">'+q[0]+'</span><span class="sgap"></span><span class="sd">'+q[1]+'</span>';}
+  else el.textContent=txt;
+}
 function makeEl(id){
   const t=tiles[id], el=document.createElement("div");
-  el.className="tile "+kind(t.t); el.textContent=t.t; els[id]=el;
+  el.className="tile "+kind(t.t); fillTile(el,t.t); els[id]=el;
   const x=document.createElement("span"); x.className="tx"; x.textContent="\u00d7"; x.setAttribute("aria-label","Remove this sound");
   x.addEventListener("pointerdown",e=>{e.stopPropagation();e.preventDefault();if(canMove())removeTile(id);}); el.appendChild(x); $("board").appendChild(el); placeEl(id); updateHint();
   el.addEventListener("pointerdown",e=>{
@@ -670,7 +680,7 @@ function renderTabs(){
 function renderTray(){
   const tr=$("tray"); tr.innerHTML="";
   SETS[setIdx].t.forEach(txt=>{
-    const el=document.createElement("div"); el.className="tile "+kind(txt); el.textContent=txt;
+    const el=document.createElement("div"); el.className="tile "+kind(txt); fillTile(el,txt);
     el.addEventListener("pointerdown",e=>fromTray(txt,e)); tr.appendChild(el);
   });
 }
@@ -739,7 +749,8 @@ $("childMove").onclick=()=>T.put("table/childMove",!childMove);
 $("clearBtn").onclick=()=>{if(role==="tutor")T.put("table/tiles",null);};
 $("clearBtn").style.display="none";
 $("sayBtn").onclick=()=>{
-  const w=Object.values(tiles).sort((a,b)=>a.x-b.x).map(t=>t.t.replace("_","")).join("");
+  const parts=[];Object.values(tiles).forEach(t=>{if(t.t.includes("_")){const q=t.t.split("_");parts.push({x:t.x-.07,s:q[0]},{x:t.x+.07,s:q[1]});}else parts.push({x:t.x,s:t.t});});
+  const w=parts.sort((a,b)=>a.x-b.x).map(p=>p.s).join("");
   if(w)speak(w,true);
 };
 
