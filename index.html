@@ -760,7 +760,7 @@ function stkRender(v){
     let sp='';for(let i=0;i<46;i++){const sz=2+Math.random()*5;sp+='<span class="spark" style="left:'+(Math.random()*96)+'%;top:'+(Math.random()*96)+'%;--s:'+sz+'vmin;--d:'+(1.2+Math.random()*1.8).toFixed(2)+'s;--l:'+(Math.random()*2).toFixed(2)+'s">'+SPARK+'</span>';}
     const cols=['#fff','#ffe066','#ff8fc0','#7fe0ff','#b58cff'];let bu='';for(let i=0;i<28;i++){const a=i/28*Math.PI*2,d=30+Math.random()*22;bu+='<span class="burst" style="--x:'+(Math.cos(a)*d).toFixed(1)+'vmin;--y:'+(Math.sin(a)*d).toFixed(1)+'vmin"><svg viewBox="0 0 40 40"><path d="M20 0q2 18 20 20-18 2-20 20-2-18-20-20 18-2 20-20z" fill="'+cols[i%5]+'"/></svg></span>';}
     stkLayer.innerHTML=sp+bu+'<div id="stkBig"><div class="shine"></div>'+STK.art(s)+'</div><div id="stkHint">Tap to carry on</div>';
-    stkLayer.onclick=()=>{if(role==="tutor")T.put("sticker",null);else stkClose();};
+    stkLayer.onclick=null; const gen=key; setTimeout(()=>{if(stkSeen===gen&&stkLayer.classList.contains("show"))stkLayer.onclick=()=>{if(role==="tutor")T.put("sticker",null);else stkClose();};},900);
     stkTimer=setTimeout(()=>{if(role==="tutor")T.put("sticker",null);else stkClose();},9000);
   }
 }
