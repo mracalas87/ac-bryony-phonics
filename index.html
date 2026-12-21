@@ -194,6 +194,7 @@ body[data-scr="search"] #searchScreen{display:flex}
 #homeScreen{display:none;flex:1;min-height:0;width:100%;max-width:980px;flex-direction:column;align-items:center;justify-content:center;gap:18px}
 body[data-scr="home"] #homeScreen{display:flex}
 body[data-scr="home"] #homeBtn{display:none}
+body:not(.tutor) #homeBtn{display:none}
 #homeScreen h2{color:var(--green);font-size:2.2rem}
 #homeGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;width:100%}
 .panel{font-family:var(--font);border:5px solid;border-radius:14px;padding:18px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;cursor:pointer;box-shadow:0 7px 0 rgba(60,40,20,.22);min-height:290px;text-align:center}
@@ -664,7 +665,7 @@ $("sayBtn").onclick=()=>{
 
 /* ===== Pen, rubber, writing area and word search ===== */
 function makeInk(cv,path,colors,mode,toolsEl){
-  const cx=cv.getContext("2d"); let strokes={}, cur=null, curId=null, tool={k:mode,c:colors[0]}, st=0;
+  const cx=cv.getContext("2d"); let strokes={}, cur=null, curId=null, tool={k:mode,c:colors[0]}, st=0, clrTs=0;
   const wid=()=>tool.k==="er"?(mode==="hl"?46:40):(mode==="hl"?30:5);
   function draw(s){
     const p=s.p; if(!p||p.length<2)return; const W=cv.width,H=cv.height;
@@ -704,10 +705,12 @@ function makeInk(cv,path,colors,mode,toolsEl){
     toolsEl.innerHTML="";
     colors.forEach(c=>{const b=document.createElement("button");b.className="sw"+(tool.k===mode&&tool.c===c?" on":"");b.style.background=c;b.setAttribute("aria-label","Pen colour "+c);b.onclick=()=>{tool={k:mode,c};ui();};toolsEl.appendChild(b);});
     const r=document.createElement("button");r.className="pill"+(tool.k==="er"?" on":"");r.textContent="Rubber";r.onclick=()=>{tool={k:"er",c:"#000"};ui();};toolsEl.appendChild(r);
-    const c=document.createElement("button");c.className="pill end inkclear";c.textContent="Clear";c.onclick=()=>{T.put(path,null);strokes={};redraw();};toolsEl.appendChild(c);
+    const c=document.createElement("button");c.className="pill end inkclear";c.textContent=mode==="pen"?"Clear writing":"Clear";c.onclick=()=>{clearTimeout(st);st=0;cur=null;curId=null;strokes={};redraw();T.put(path,null);T.put(path+"Clr",Date.now());};toolsEl.appendChild(c);
   }
   ui();
-  return {fit,sync(){T.watch(path,v=>{
+  return {fit,sync(){
+    T.watch(path+"Clr",t=>{if(!t)return;clrTs=t;if(cur||curId||st){clearTimeout(st);st=0;cur=null;curId=null;}strokes={};redraw();});
+    T.watch(path,v=>{
     const nv={}; if(v)for(const k in v){const s=v[k];if(s&&s.p)nv[k]={k:s.k,c:s.c,w:s.w,p:Array.isArray(s.p)?s.p:Object.values(s.p)};}
     if(cur&&curId)nv[curId]=cur; strokes=nv; redraw();});}};
 }
