@@ -303,7 +303,7 @@ body[data-scr="pwrite"] #pwScreen{display:flex}
 #pwZoom{position:fixed;inset:0;z-index:62;background:rgba(10,30,50,.72);display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;cursor:zoom-out}
 #pwZoom.on{display:flex}
 #pwZoom img{max-width:92vw;max-height:84vh;border:8px solid #fff;border-radius:16px;box-shadow:0 14px 40px rgba(0,0,0,.5);object-fit:contain;animation:pwGrow .35s cubic-bezier(.2,1.4,.4,1)}
-#pwZoom span{color:#fff;font-weight:700;font-size:1.2rem;text-shadow:0 2px 0 rgba(0,0,0,.4)}
+#pwZoom span{font-family:var(--font);color:#fff;font-weight:700;font-size:1.2rem;text-shadow:0 2px 0 rgba(0,0,0,.4)}
 @keyframes pwGrow{from{transform:scale(.3);opacity:0}}
 #pwBox{flex:1;min-height:0;display:flex;flex-direction:column;background:#FFFDF8;border:6px solid var(--edge);border-radius:14px;box-shadow:0 6px 0 rgba(31,90,133,.2);overflow:hidden}
 .pwlines{position:absolute;inset:0;pointer-events:none;background-image:repeating-linear-gradient(transparent 0,transparent calc(7.2*var(--u) - 3px),#BFDDF0 calc(7.2*var(--u) - 3px),#BFDDF0 calc(7.2*var(--u)));background-position:0 calc(1.6*var(--u))}
