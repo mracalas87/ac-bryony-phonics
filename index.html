@@ -260,7 +260,18 @@ body #homeGrid .panel{grid-column:span 3}
 body #homeGrid .panel:nth-child(n+5){grid-column:span 4}
 html.portrait body #homeGrid{grid-template-columns:repeat(2,1fr)}
 html.portrait body #homeGrid .panel{grid-column:auto}
-body[data-scr="spell"] #tableScreen{display:flex}
+body[data-scr="spell"] #tableScreen{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto minmax(0,3fr) minmax(0,2fr) auto;gap:6px}
+body[data-scr="spell"] #spellBar{grid-column:1/4;grid-row:1}
+body[data-scr="spell"] #board{grid-column:2;grid-row:2;min-height:0}
+body[data-scr="spell"] #writeBox{grid-column:2;grid-row:3;min-height:0}
+body[data-scr="spell"] #tableBar{grid-column:1/4;grid-row:4}
+body[data-scr="spell"] #tray,body[data-scr="spell"] #setTabs{display:none}
+.spSide{display:none;grid-template-columns:repeat(2,auto);grid-auto-rows:min-content;gap:6px;align-content:center;justify-content:center;background:#EAF5FC;border:4px solid var(--edge);border-radius:12px;padding:8px;min-height:0}
+body[data-scr="spell"] .spSide{display:grid}
+#spL{grid-column:1;grid-row:2/4}
+#spR{grid-column:3;grid-row:2/4}
+.spSide .tile{position:relative;transform:none;left:auto;top:auto;transition:none;min-width:3.3rem;height:3.3rem;font-size:1.9rem;padding:0}
+html.hack .spSide{background:#06150E;border-color:#0F9060}
 #spellBar{display:none;flex:none;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;background:#EAF5FC;border:4px solid var(--edge);border-radius:12px;padding:4px 8px}
 body[data-scr="spell"] #spellBar{display:flex}
 body:not(.tutor) .stT{display:none!important}
@@ -283,15 +294,22 @@ body.tutor .stS{display:none!important}
 @keyframes chPop{0%{transform:scale(0) rotate(-30deg);opacity:0}22%{transform:scale(1.18) rotate(4deg);opacity:1}38%{transform:scale(1) rotate(0)}80%{opacity:1}100%{transform:scale(1.08);opacity:0}}
 #pwScreen{display:none;flex:1;min-height:0;width:100%;max-width:980px;flex-direction:column;gap:6px;margin-top:6px}
 body[data-scr="pwrite"] #pwScreen{display:flex}
-#pwPrompt{flex:none;text-align:center;font-weight:700;color:var(--green);font-size:clamp(1rem,calc(3.2*var(--u)),1.6rem)}
-#pwFig{flex:0 0 38%;min-height:0;display:flex;align-items:center;justify-content:center;background:#fff;border:6px solid var(--edge);border-radius:14px;box-shadow:0 6px 0 rgba(31,90,133,.2);overflow:hidden}
+#pwTop{flex:none;display:flex;gap:12px;align-items:center}
+#pwPrompt{flex:1;font-weight:700;color:var(--green);font-size:clamp(1.05rem,calc(3.6*var(--u)),1.7rem);line-height:1.25}
+#pwFig{flex:none;width:calc(30*var(--u));height:calc(19*var(--u));display:flex;align-items:center;justify-content:center;background:#fff;border:5px solid var(--edge);border-radius:12px;box-shadow:0 5px 0 rgba(31,90,133,.2);overflow:hidden;cursor:zoom-in}
+#pwFig:active{transform:scale(.97)}
 #pwImg{max-width:100%;max-height:100%;object-fit:contain;display:block}
-#pwNone{display:none;align-items:center;justify-content:center;text-align:center;padding:10px;color:#5F7F96;font-weight:700}
+#pwNone{display:none;align-items:center;justify-content:center;text-align:center;padding:6px;color:#5F7F96;font-weight:700;font-size:.95rem}
+#pwZoom{position:fixed;inset:0;z-index:62;background:rgba(10,30,50,.72);display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;cursor:zoom-out}
+#pwZoom.on{display:flex}
+#pwZoom img{max-width:92vw;max-height:84vh;border:8px solid #fff;border-radius:16px;box-shadow:0 14px 40px rgba(0,0,0,.5);object-fit:contain;animation:pwGrow .35s cubic-bezier(.2,1.4,.4,1)}
+#pwZoom span{color:#fff;font-weight:700;font-size:1.2rem;text-shadow:0 2px 0 rgba(0,0,0,.4)}
+@keyframes pwGrow{from{transform:scale(.3);opacity:0}}
 #pwBox{flex:1;min-height:0;display:flex;flex-direction:column;background:#FFFDF8;border:6px solid var(--edge);border-radius:14px;box-shadow:0 6px 0 rgba(31,90,133,.2);overflow:hidden}
-.pwlines{position:absolute;inset:0;pointer-events:none;background-image:repeating-linear-gradient(transparent 0,transparent calc(9*var(--u) - 3px),#BFDDF0 calc(9*var(--u) - 3px),#BFDDF0 calc(9*var(--u)));background-position:0 calc(2*var(--u))}
+.pwlines{position:absolute;inset:0;pointer-events:none;background-image:repeating-linear-gradient(transparent 0,transparent calc(7.2*var(--u) - 3px),#BFDDF0 calc(7.2*var(--u) - 3px),#BFDDF0 calc(7.2*var(--u)));background-position:0 calc(1.6*var(--u))}
 #pCanvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
 html.hack #pwFig,html.hack #pwBox{background-color:#06150E;border-color:#0F9060;box-shadow:0 0 14px rgba(0,255,156,.25)}
-html.hack .pwlines{background-image:repeating-linear-gradient(transparent 0,transparent calc(9*var(--u) - 3px),#0F5A3A calc(9*var(--u) - 3px),#0F5A3A calc(9*var(--u)))}
+html.hack .pwlines{background-image:repeating-linear-gradient(transparent 0,transparent calc(7.2*var(--u) - 3px),#0F5A3A calc(7.2*var(--u) - 3px),#0F5A3A calc(7.2*var(--u)))}
 #wkImgRow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 #wkImgRow input,#wkFileRow input{width:auto;font-size:1rem;border:0;padding:0}
 #wkImgPrev{max-height:70px;max-width:120px;border:2px solid var(--edge);border-radius:8px;display:none}
@@ -580,7 +598,9 @@ html.hack #swRev{background:#FFB300;color:#02110A;box-shadow:0 6px 0 #8A6000}
 </div>
 
 <div id="tableScreen">
-  <div id="spellBar">
+  <div class="spSide" id="spL" aria-label="Letters a to m"></div>
+<div class="spSide" id="spR" aria-label="Letters n to z"></div>
+<div id="spellBar">
   <div class="stT" id="spChips"></div>
   <div class="stT" id="spInfoT"></div>
   <div class="stT spBtns"><button class="pill" id="spSay">Say it to the student</button><button class="pill ok" id="spOk">&#10003; Correct</button><button class="pill retry" id="spRetry">Try again</button><button class="pill" id="spNext">Next word</button></div>
@@ -602,8 +622,7 @@ html.hack #swRev{background:#FFB300;color:#02110A;box-shadow:0 6px 0 #8A6000}
 </div>
 
 <div id="pwScreen">
-  <div id="pwPrompt"></div>
-  <div id="pwFig"><img id="pwImg" alt="The picture to write about"><div id="pwNone">Your tutor will add a picture for this activity.</div></div>
+  <div id="pwTop"><div id="pwFig" title="Tap to see the picture bigger"><img id="pwImg" alt="The picture to write about"><div id="pwNone">No picture yet</div></div><div id="pwPrompt"></div></div>
   <div id="pwBox">
     <div class="inkhead"><span>Write about the picture</span><span class="inktools" id="pTools"></span></div>
     <div class="inkarea"><div class="pwlines"></div><canvas id="pCanvas"></canvas></div>
@@ -716,6 +735,7 @@ html.hack #swRev{background:#FFB300;color:#02110A;box-shadow:0 6px 0 #8A6000}
   <div id="wkNote"></div>
   <div id="wkBtns"><button class="pill" id="wkSave">Save for this lesson</button><button class="pill end" id="wkReset">Use the standard words</button><button class="pill" id="wkClose">Close</button></div>
 </div></div>
+<div id="pwZoom"><img alt="The picture, bigger"><span>Tap to make it small again</span></div>
 <div id="stkLayer" aria-live="polite"></div>
 <div id="wdLayer" aria-live="polite"></div>
 
@@ -1017,7 +1037,8 @@ function endDrag(e){
   if(!drag)return; const id=drag.id, d=drag; drag=null;
   if(els[id])els[id].classList.remove("mine"); if(!tiles[id])return;
   const tr=$("tray").getBoundingClientRect();
-  const overTray=e.clientY>=tr.top-2;
+  let overTray=e.clientY>=tr.top-2;
+  if(getComputedStyle($("tray")).display==="none"){overTray=["spL","spR"].some(i=>{const q=$(i).getBoundingClientRect();return e.clientX>=q.left&&e.clientX<=q.right&&e.clientY>=q.top&&e.clientY<=q.bottom;});}
   if(overTray&&!(d.fresh&&!d.moved)){removeTile(id);return;}
   if(d.fresh&&!d.moved){   // a simple tap: drop it into the next free spot on the line
     const n=Object.keys(tiles).length-1; tiles[id].x=Math.min(.92,.1+n*.13); tiles[id].y=.5; placeEl(id);
@@ -1150,7 +1171,6 @@ function spRender(){
 function spSelect(w){
   T.put("spell/cur",{w,t:Date.now()});
   T.put("table/tiles",null); T.put("table/ink",null); T.put("table/inkClr",Date.now());
-  const li=SETS.findIndex(s=>s.n==="Letters"); if(li>=0)T.put("table/set",li);
 }
 function spMark(v){if(!spCur)return;T.put("spell/res/"+spCur.w,v);T.put("spell/mark",{w:spCur.w,v,t:Date.now()});}
 function spNext(){
@@ -1189,6 +1209,11 @@ function pwRender(){
   $("pwPrompt").textContent=WK_PROMPT||"Look at the picture. Write about what you can see.";
 }
 pwRender();
+let pwZT=0;
+function pwZoom(on){const z=$("pwZoom");clearTimeout(pwZT);if(on&&WK_IMG){z.querySelector("img").src=WK_IMG;z.classList.add("on");pwZT=setTimeout(()=>pwZoom(false),5000);}else z.classList.remove("on");}
+$("pwFig").addEventListener("click",()=>pwZoom(true));
+$("pwZoom").addEventListener("click",()=>pwZoom(false));
+(function(){const A="abcdefghijklmnopqrstuvwxyz";[["spL",A.slice(0,13)],["spR",A.slice(13)]].forEach(([id,s])=>{const box=$(id);[...s].forEach(l=>{const el=document.createElement("div");el.className="tile "+kind(l);el.textContent=l;el.addEventListener("pointerdown",e=>fromTray(l,e));box.appendChild(el);});});})();
 function startSync(){
   T.watch("screen",v=>showScreen(v||"home"));
   T.watch("theme",v=>applyTheme(v==="hack"));
