@@ -230,6 +230,25 @@ body:not(.tutor) #childMove{display:none}
 #wkNote{font-size:.95rem;color:#8A4A00;min-height:1.2em}
 #wkBtns{display:flex;gap:8px;flex-wrap:wrap}
 #wkBtns .pill{font-size:1.1rem}
+
+/* ===== Well done celebration ===== */
+#wdLayer{position:fixed;inset:0;z-index:65;display:none;align-items:center;justify-content:center;flex-direction:column;overflow:hidden;font-family:var(--font);background:radial-gradient(circle at 50% 45%,rgba(255,250,210,.97) 0,rgba(255,183,214,.95) 55%,rgba(125,95,215,.96) 100%)}
+#wdLayer.on{display:flex}
+html.hack #wdLayer{background:radial-gradient(circle at 50% 45%,rgba(0,255,156,.35) 0,rgba(5,17,10,.97) 70%)}
+.conf{position:absolute;top:-8vmin;width:var(--w);height:calc(var(--w)*1.6);background:var(--c);border-radius:2px;animation:wdFall var(--d) linear infinite;animation-delay:var(--l);opacity:.95}
+@keyframes wdFall{to{transform:translate(var(--dx),115vh) rotate(var(--r))}}
+#wdBadge{width:min(62vw,50vh,520px);animation:wdPop 1.1s cubic-bezier(.2,1.5,.35,1) both,wdBob 2s ease-in-out 1.1s infinite;filter:drop-shadow(0 12px 14px rgba(0,0,0,.3))}
+#wdBadge svg{display:block;width:100%;height:auto;overflow:visible}
+@keyframes wdPop{0%{transform:scale(0) rotate(-260deg)}60%{transform:scale(1.18) rotate(10deg)}100%{transform:scale(1) rotate(0)}}
+@keyframes wdBob{50%{transform:scale(1.06) rotate(-3deg)}}
+#wdText{display:flex;gap:.04em;font-weight:700;font-size:clamp(2.6rem,12vmin,6.5rem);color:#fff;-webkit-text-stroke:.05em #7a2a8a;paint-order:stroke fill;text-shadow:0 .06em 0 rgba(0,0,0,.25);margin-top:1vmin}
+#wdText span{display:inline-block;animation:wdLetter .7s cubic-bezier(.2,1.6,.4,1) both,wdWave 1.6s ease-in-out infinite;animation-delay:calc(var(--i)*.07s + .5s),calc(var(--i)*.1s + 1.4s)}
+@keyframes wdLetter{from{transform:translateY(-60vh) scale(.3) rotate(-30deg);opacity:0}}
+@keyframes wdWave{50%{transform:translateY(-.12em) rotate(3deg)}}
+#wdSub{font-weight:700;font-size:clamp(1.2rem,4vmin,2.2rem);color:#4A2A70;margin-top:1vmin;text-align:center;padding:0 4vw}
+html.hack #wdSub{color:#D2FFE4}
+#wdHint{margin-top:2vmin;color:#4A2A70;opacity:.75;font-weight:700}
+html.hack #wdHint{color:#D2FFE4}
 .inkclear{display:none}
 body.tutor .inkclear{display:inline-block}
 .inkarea{position:relative;flex:1;min-height:0}
@@ -474,6 +493,7 @@ html.hack #swRev{background:#FFB300;color:#02110A;box-shadow:0 6px 0 #8A6000}
     <span>Code: <b id="codeShow"></b></span>
     <button class="pill" id="copyLink">Copy student link</button>
     <button class="pill" id="weeklyBtn">Weekly words</button>
+    <button class="pill" id="wellBtn">Well done</button>
     <button class="pill" id="stickerBtn">Award sticker</button>
     <button class="pill end" id="endBtn">End lesson</button>
   </div>
@@ -628,6 +648,7 @@ html.hack #swRev{background:#FFB300;color:#02110A;box-shadow:0 6px 0 #8A6000}
   <div id="wkBtns"><button class="pill" id="wkSave">Save for this lesson</button><button class="pill end" id="wkReset">Use the standard words</button><button class="pill" id="wkClose">Close</button></div>
 </div></div>
 <div id="stkLayer" aria-live="polite"></div>
+<div id="wdLayer" aria-live="polite"></div>
 
 <script>
 /* ===== Paste your Firebase web app config here to go online ===== */
@@ -799,7 +820,7 @@ function render(s){
   }).join("");
   if(role==="student"&&s.status!==lastStatus){
     lastStatus=s.status;
-    if(s.status==="won"){$("end").classList.remove("hide");speak("Well done! You found them all!");}
+    if(s.status==="won"){$("end").classList.remove("hide");celebrate("You found all the words!",false);speak("Well done! You found them all!");}
     if(s.status==="lost"){$("over").classList.remove("hide");speak("Oh no! Let's try again!");}
   }
 }
@@ -1020,18 +1041,43 @@ function stkRender(v){
   }
 }
 $("stickerBtn").onclick=()=>T.put("sticker",{s:"pick",t:Date.now()});
+/*WD*/
+/* ===== Well done celebration ===== */
+const wdLayer=$("wdLayer"); let wdTimer=0, wdGen=0;
+function wdClose(){clearTimeout(wdTimer);wdTimer=0;wdLayer.className="";wdLayer.innerHTML="";wdLayer.onclick=null;}
+function celebrate(sub,say){
+  wdClose(); const gen=++wdGen;
+  const cols=["#ff5fa2","#ffc928","#3ddc6f","#37b6ff","#9a5de0","#ff8f2e","#ffffff"];
+  let cf=""; for(let i=0;i<70;i++){cf+='<i class="conf" style="left:'+(Math.random()*100)+'%;--w:'+(1.4+Math.random()*1.6).toFixed(2)+'vmin;--c:'+cols[i%cols.length]+';--d:'+(2.6+Math.random()*2.6).toFixed(2)+'s;--l:'+(Math.random()*3).toFixed(2)+'s;--dx:'+((Math.random()-.5)*30).toFixed(1)+'vmin;--r:'+Math.round(300+Math.random()*700)+'deg"></i>';}
+  let sp=""; for(let i=0;i<30;i++){const sz=2+Math.random()*4.5;sp+='<span class="spark" style="left:'+(Math.random()*96)+'%;top:'+(Math.random()*96)+'%;--s:'+sz+'vmin;--d:'+(1.2+Math.random()*1.8).toFixed(2)+'s;--l:'+(Math.random()*2).toFixed(2)+'s">'+SPARK+'</span>';}
+  let pts=[];for(let i=0;i<48;i++){const a=(i*7.5-90)*Math.PI/180,rr=i%2?86:96;pts.push((100+rr*Math.cos(a)).toFixed(1)+','+(100+rr*Math.sin(a)).toFixed(1));}
+  const star=[];for(let i=0;i<10;i++){const a=(i*36-90)*Math.PI/180,rr=i%2?20:46;star.push((100+rr*Math.cos(a)).toFixed(1)+','+(100+rr*Math.sin(a)).toFixed(1));}
+  const badge='<svg viewBox="0 0 200 250" aria-hidden="true"><path d="M62 150l-22 92 36-18 20 24 16-88z" fill="#e5303f"/><path d="M138 150l22 92-36-18-20 24-16-88z" fill="#ff6a77"/><polygon points="'+pts.join(" ")+'" fill="#ffc928" stroke="#e59a00" stroke-width="5" stroke-linejoin="round"/><circle cx="100" cy="100" r="72" fill="#ff5fa2" stroke="#fff" stroke-width="6"/><circle cx="100" cy="100" r="60" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="3 8" stroke-linecap="round"/><polygon points="'+star.join(" ")+'" fill="#ffe066" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><g transform="translate(100 104)"><circle cx="-10" cy="0" r="3" fill="#3a2a40"/><circle cx="10" cy="0" r="3" fill="#3a2a40"/><path d="M-6 8q6 6 12 0" fill="none" stroke="#3a2a40" stroke-width="3" stroke-linecap="round"/></g></svg>';
+  const word="WELL DONE!".split("").map((c,i)=>'<span style="--i:'+i+'">'+(c===" "?"&nbsp;":c)+'</span>').join("");
+  wdLayer.className="on";
+  wdLayer.innerHTML=cf+sp+'<div id="wdBadge">'+badge+'</div><div id="wdText" aria-label="Well done">'+word+'</div>'+(sub?'<div id="wdSub"></div>':"")+'<div id="wdHint">Tap to carry on</div>';
+  if(sub)wdLayer.querySelector("#wdSub").textContent=sub;
+  if(say&&role==="student")speak("Well done!");
+  setTimeout(()=>{if(gen===wdGen)wdLayer.onclick=wdClose;},900);
+  wdTimer=setTimeout(()=>{if(gen===wdGen)wdClose();},7000);
+}
+let wdFirst=true;
+function wdWatch(v){if(wdFirst){wdFirst=false;return;}if(v&&v.t)celebrate(v.m||"Great work!",true);}
+$("wellBtn").onclick=()=>T.put("celebrate",{t:Date.now()});
 function startSync(){
   T.watch("screen",v=>showScreen(v||"home"));
   T.watch("theme",v=>applyTheme(v==="hack"));
   T.watch("kart/driver",kOnDriver);T.watch("kart/phase",kOnPhase);T.watch("kart/plan",kOnPlan);T.watch("kart/planFirst",v=>{K.planFirst=!!v;kHud();});T.watch("kart/cfg",kOnCfg);T.watch("kart/prog",kOnProg);T.watch("kart/car",kOnCar);T.watch("kart/hint",v=>{K.hint=!!v;kHud();});
   T.watch("swipe/cfg",v=>{SPW.cfg=(v&&v.set)?v:null;SPW.prev=null;SPW.prevKey="";swpRender();});T.watch("swipe/log",v=>{SPW.log=v||{};swpRender();});
   T.watch("sticker",stkRender);
+  T.watch("celebrate",wdWatch);
   T.watch("weekly",applyWeekly);
   T.watch("table/set",v=>{setIdx=v||0;renderTabs();renderTray();});
   T.watch("table/childMove",v=>{childMove=v!==false;renderMoveBtn();});
   T.watch("table/tiles",onTiles);
   inkW.sync(); inkS.sync();
-  T.watch("search/found",v=>{found=v||{};renderList();});
+  let sfFirst=true;
+  T.watch("search/found",v=>{const was=SW.length>0&&SW.every(w=>found[w]);found=v||{};renderList();const now=SW.length>0&&SW.every(w=>found[w]);if(sfFirst){sfFirst=false;return;}if(!was&&now)celebrate("You found all the words!",true);});
 }
 $("setTabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||role!=="tutor")return;T.put("table/set",+b.dataset.i);});
 $("homeBtn").onclick=()=>T.put("screen","home");
