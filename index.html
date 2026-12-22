@@ -210,7 +210,7 @@ body:not(.tutor) #childMove{display:none}
 .burst svg{display:block;width:100%;height:100%}
 @keyframes stkBurst{0%{transform:translate(0,0) scale(.2);opacity:1}100%{transform:translate(var(--x),var(--y)) scale(1.2) rotate(240deg);opacity:0}}
 #stkHint{margin-top:2vmin;color:#4A2A70;font-weight:700;font-size:clamp(1rem,3vmin,1.6rem);opacity:.8}
-@media (prefers-reduced-motion:reduce){#stkBig,.spark,.burst,#stkBig .shine{animation:none}.spark{opacity:1;transform:none}}
+/* sticker animation always plays, even with Reduce Motion on */
 
 #weekTitle{display:none;text-align:center;background:#fff;border:5px solid #8DBF83;border-radius:16px;padding:6px 22px;box-shadow:0 5px 0 rgba(60,40,20,.2);font-size:clamp(1.1rem,3.2vmin,1.8rem);color:#1B3F14}
 #weekTitle.on{display:block}
