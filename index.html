@@ -1254,6 +1254,7 @@ function kHud(){
   $("kartInfo").textContent=K.cfg&&(role==="tutor"||K.miss)?("Wrong letters: "+K.miss):"";
   $("kartWait").classList.toggle("on",!K.cfg);
   $("kartWin").classList.toggle("on",!!(K.cfg&&K.done));
+  {const d=!!(K.cfg&&K.done);if(K.wasDone===undefined)K.wasDone=d;else{if(d&&!K.wasDone)celebrate("You spelled "+K.cfg.w+"!",true);K.wasDone=d;}}
   $("kwWord").textContent=K.cfg?K.cfg.w:"";
   $("kartHint").textContent="Hint: "+(K.hint?"on":"off");
   $("kartDriver").textContent="Driver: "+(K.driver==="tutor"?"tutor":"student");
@@ -1455,7 +1456,7 @@ function swpRender(){
     card.innerHTML=html;card.style.transition="none";card.style.transform="";card.style.setProperty("--l",0);card.style.setProperty("--r",0);
     SPW.prev={id:top.id,html,cls};
   }else{
-    card.style.display="none";SPW.prev=null;
+    if(SPW.prev)celebrate("All the sounds are sorted!",true);card.style.display="none";SPW.prev=null;
     const rc=R.map(swpFind).filter(Boolean);
     dn.innerHTML='<b>All done!</b><div style="font-size:1.4rem">&#x2714; '+L.length+' correct &nbsp; &#x21BB; '+R.length+' to review</div>'+(rc.length?'<div class="chips2">'+rc.map(c=>"<span>"+c.s.replace("_","-")+"</span>").join("")+'</div>':'<div style="font-size:1.4rem">Amazing, nothing to review!</div>')+'<div class="row tonly">'+(rc.length?'<button class="pill" id="swPrac">Practise the review pile</button>':'')+'<button class="pill" id="swAgain">Start again</button></div>';
     dn.classList.add("on");
