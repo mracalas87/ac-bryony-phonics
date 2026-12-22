@@ -368,8 +368,12 @@ body.tutor #kartTutor{display:flex}
 #kartCv{position:absolute;inset:0;width:100%;height:100%;display:block}
 #kartJoy{position:absolute;display:none;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;border:4px solid rgba(255,255,255,.85);background:rgba(255,255,255,.28);pointer-events:none;z-index:3}
 #kartJoy i{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:rgba(255,255,255,.95);border:4px solid var(--green)}
+#kartPlanBar{display:none;position:absolute;left:50%;top:10px;transform:translateX(-50%);z-index:3;align-items:center;gap:10px;background:rgba(255,255,255,.94);color:#1F5A85;font-weight:700;border-radius:16px;padding:6px 14px;font-size:1.05rem;border:3px solid var(--edge)}
+#kartWrap.plan #kartPlanBar{display:flex}
+#kartPlanBar .big{font-size:1.2rem;padding:4px 22px}
+html.hack #kartPlanBar{background:#0B2218;color:#00FF9C;border-color:#0F9060}
 #kartHelp{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:rgba(255,255,255,.92);color:#1F5A85;font-weight:700;border-radius:20px;padding:6px 18px;font-size:1.1rem;pointer-events:none;z-index:2}
-body.tutor #kartHelp,#kartHelp.off{display:none}
+body.tutor #kartHelp,#kartHelp.off,#kartHelp.none,#kartWrap.plan #kartHelp{display:none}
 #kartWait{display:none;position:absolute;inset:0;align-items:center;justify-content:center;background:rgba(255,255,255,.85);color:var(--green);font-weight:700;font-size:1.4rem;z-index:4}
 #kartWait.on{display:flex}
 #kartWin{display:none;position:absolute;inset:0;z-index:5;background:rgba(255,253,248,.9);flex-direction:column;align-items:center;justify-content:center;gap:12px;color:var(--green)}
@@ -383,6 +387,77 @@ html.hack .kslot.next{box-shadow:0 0 0 3px #05110A,0 0 0 6px var(--green)}
 html.hack #kartWin,html.hack #kartWait{background:rgba(5,17,10,.92)}
 html.hack #kartHelp{background:#0B2218;color:#00FF9C;border:2px solid #0F9060}
 html.portrait #homeGrid{grid-template-columns:1fr}
+#homeGrid{grid-template-columns:repeat(6,1fr);gap:12px}
+#homeGrid .panel{grid-column:span 2;min-height:0;padding:10px 8px;gap:3px}
+#homeGrid .panel:nth-child(n+4){grid-column:span 3}
+#homeGrid .panel .ico{width:3.6rem;height:3.6rem}
+#homeGrid .panel b{font-size:1.4rem}
+#homeGrid .panel small{font-size:1rem}
+html.portrait #homeGrid .panel{grid-column:auto}
+html.portrait #homeGrid .panel .ico{width:4.4rem;height:4.4rem}
+.panel.or{background:#FFDDC2;color:#4A2410;border-color:#F0A878}
+html.hack .panel.or{background:#1F1000;color:#FFC878;border-color:#FF9F1C}
+#swipeScreen{display:none;flex:1;min-height:0;width:100%;max-width:980px;flex-direction:column;gap:6px;margin-top:6px}
+body[data-scr="swipe"] #swipeScreen{display:flex}
+#swTutor{display:none;gap:6px;flex-wrap:wrap;justify-content:center;flex:none}
+body.tutor #swTutor{display:flex}
+#swTutor .pill{min-height:32px;font-size:.9rem}
+#swUndo:disabled{opacity:.4}
+#swMain{flex:1;min-height:0;display:flex;gap:12px;align-items:stretch}
+.swPile{flex:none;width:clamp(130px,calc(16*var(--w)),190px);border:5px solid;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:8px 6px;font-weight:700;text-align:center}
+.swPile.ok{background:#CFE9C9;border-color:#8DBF83;color:#1B3F14}
+.swPile.rv{background:#FFE7A8;border-color:#DDB43C;color:#4A3500}
+.swHead{font-size:1.25rem}
+.swCnt{font-size:clamp(2rem,calc(8*var(--u)),3.6rem);line-height:1}
+.swStack{position:relative;flex:1;width:100%;min-height:0}
+.swStack i{position:absolute;left:50%;top:50%;width:64%;height:62%;max-height:120px;border-radius:10px;background:#fff;border:3px solid currentColor;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:1.6rem;opacity:.95}
+#swCenter{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
+#swDeck{position:relative;flex:1;min-height:0}
+.swc{position:absolute;left:50%;top:50%;width:min(100%,calc(42*var(--w)));height:min(100%,calc(56*var(--u)));transform:translate(-50%,-50%);border:6px solid var(--edge);border-radius:22px;background:#FFFDF8;box-shadow:0 8px 0 rgba(31,90,133,.2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;touch-action:none;user-select:none;-webkit-user-select:none;overflow:hidden}
+.swc.back.b1{transform:translate(-50%,-50%) rotate(-3deg) scale(.97);background:#EAF5FC}
+.swc.back.b2{transform:translate(-50%,-50%) rotate(3deg) scale(.94);background:#D5ECFA}
+#swCard{cursor:grab;z-index:3;--l:0;--r:0}
+#swCard.v{background:#FFE7A8;border-color:#DDB43C;color:#4A3500}
+#swCard.c{background:#FFD9E0;border-color:#E59AAB;color:#4A1020}
+#swCard.d{background:#CFE9C9;border-color:#8DBF83;color:#1B3F14}
+#swCard.w{background:#FFFDF8}
+#swCard.swin{animation:swPop .25s ease-out}
+@keyframes swPop{from{opacity:.4;scale:.9}}
+.swc.ghost{z-index:4;pointer-events:none;transition:transform .45s ease-in,opacity .45s ease-in}
+.swt{font-size:clamp(4.5rem,calc(26*var(--u)),9.5rem);font-weight:700;line-height:1;display:flex;align-items:center;gap:.08em}
+.swt.word{font-size:clamp(3rem,calc(16*var(--u)),6rem)}
+.swt .gap{display:inline-block;width:.7em;height:.9em;border:5px dashed currentColor;border-radius:10px;opacity:.5}
+.swh{font-size:clamp(1.3rem,calc(4.4*var(--u)),2.1rem);font-weight:400;opacity:.95;text-align:center;padding:0 12px;line-height:1.3}
+.swh b{font-weight:700;color:var(--solo);font-size:1.12em}
+.swc .tag{position:absolute;top:14px;font-size:1.5rem;font-weight:700;border-radius:10px;padding:2px 14px;border:4px solid;font-style:normal;background:#fff}
+.swc .tag.l{left:14px;color:#2E7A3A;opacity:var(--l)}
+.swc .tag.r{right:14px;color:#9A6400;opacity:var(--r)}
+#swDone{display:none;position:absolute;inset:0;z-index:5;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;background:rgba(255,253,248,.94);border:6px solid var(--edge);border-radius:22px;padding:14px}
+#swDone.on{display:flex}
+#swDone b{font-size:2.2rem;color:var(--green)}
+#swDone .chips2{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-height:30%;overflow:hidden}
+#swDone .chips2 span{background:#FFE7A8;border:3px solid #DDB43C;border-radius:8px;padding:0 10px;font-weight:700;font-size:1.3rem;color:#4A3500}
+#swDone .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+body:not(.tutor) #swDone .tonly{display:none}
+#swWait{display:none;position:absolute;inset:0;z-index:6;align-items:center;justify-content:center;color:var(--green);font-weight:700;font-size:1.4rem;background:rgba(255,255,255,.85);border-radius:22px}
+#swWait.on{display:flex}
+#swBtns{display:flex;gap:14px;justify-content:center;flex:none}
+#swBtns .big{font-size:clamp(1.1rem,calc(3.4*var(--w)),1.6rem);padding:8px 28px}
+#swOk{background:#2E7A3A;box-shadow:0 6px 0 #1B4D24}
+#swRev{background:#C98A00;box-shadow:0 6px 0 #7A5200}
+html.hack .swPile.ok{background:#002A1C;border-color:#00FF9C;color:#7DFFC6}
+html.hack .swPile.rv{background:#1F1B00;border-color:#FFD400;color:#FFE55C}
+html.hack .swStack i{background:#06150E}
+html.hack .swc{background:#06150E;border-color:#0F9060;box-shadow:0 0 14px rgba(0,255,156,.25)}
+html.hack .swc.back.b1,html.hack .swc.back.b2{background:#082015}
+html.hack #swCard.v{background:#2A2400;border-color:#FFD400;color:#FFE55C}
+html.hack #swCard.c{background:#2A0A1A;border-color:#FF4D8D;color:#FF9CC0}
+html.hack #swCard.d{background:#00262B;border-color:#00E5FF;color:#7DF3FF}
+html.hack #swCard.w{background:#06150E;color:var(--ink)}
+html.hack #swDone,html.hack #swWait{background:rgba(5,17,10,.95)}
+html.hack .swc .tag{background:#06150E}
+html.hack #swOk{background:#00C97A;color:#02110A;box-shadow:0 6px 0 #006B41}
+html.hack #swRev{background:#FFB300;color:#02110A;box-shadow:0 6px 0 #8A6000}
 </style>
 </head>
 <body data-scr="home">
@@ -412,6 +487,7 @@ html.portrait #homeGrid{grid-template-columns:1fr}
     <button class="panel pk" data-go="table"><span class="ico"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="4" y="30" width="28" height="40" rx="7" fill="#fff" stroke="#C0334F" stroke-width="5"/><rect x="36" y="30" width="28" height="40" rx="7" fill="#fff" stroke="#C0334F" stroke-width="5"/><rect x="68" y="30" width="28" height="40" rx="7" fill="#fff" stroke="#C0334F" stroke-width="5"/><g font-family="Arial,sans-serif" font-weight="700" font-size="28" fill="#4A1020" text-anchor="middle"><text x="18" y="60">c</text><text x="50" y="60">a</text><text x="82" y="60">t</text></g><path d="M10 82h80" stroke="#4A1020" stroke-width="5" stroke-linecap="round"/></svg></span><b data-hk="Crack the code">Build words</b><small data-hk="Build words from sounds">Drag sounds and write the word</small></button>
     <button class="panel yl" data-go="memory"><span class="ico"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="6" y="14" width="42" height="58" rx="8" fill="#C0334F" stroke="#4A3500" stroke-width="5" transform="rotate(-8 27 43)"/><g transform="rotate(-8 27 43)" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"><path d="M18 36q0-9 9-9t9 8q0 6-9 11"/></g><circle cx="27" cy="62" r="3" fill="#fff" transform="rotate(-8 27 43)"/><rect x="52" y="26" width="42" height="58" rx="8" fill="#fff" stroke="#4A3500" stroke-width="5" transform="rotate(8 73 55)"/><path d="M73 40l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#FFC93C" stroke="#4A3500" stroke-width="3" stroke-linejoin="round" transform="rotate(8 73 55)"/></svg></span><b data-hk="Decrypt the vault">Memory game</b><small data-hk="Find the hidden words">Find the word under the cards</small></button>
     <button class="panel bl" data-go="kart"><span class="ico"><svg viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(-22 50 50)"><rect x="22" y="22" width="16" height="12" rx="4" fill="#333"/><rect x="62" y="22" width="16" height="12" rx="4" fill="#333"/><rect x="22" y="66" width="16" height="12" rx="4" fill="#333"/><rect x="62" y="66" width="16" height="12" rx="4" fill="#333"/><rect x="14" y="34" width="72" height="32" rx="12" fill="#E25B7A" stroke="#4A1020" stroke-width="5"/><circle cx="46" cy="50" r="9" fill="#FFE7A8" stroke="#4A3500" stroke-width="4"/></g></svg></span><b data-hk="Hack the track">Go-kart</b><small data-hk="Race and spell the word">Drive and collect the letters</small></button>
+    <button class="panel or" data-go="swipe"><span class="ico"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="40" y="14" width="46" height="64" rx="9" fill="#fff" stroke="#8A4A00" stroke-width="5" transform="rotate(10 63 46)"/><rect x="14" y="20" width="46" height="64" rx="9" fill="#FFE7A8" stroke="#8A4A00" stroke-width="5" transform="rotate(-10 37 52)"/><text x="37" y="64" font-size="30" font-weight="700" text-anchor="middle" fill="#4A3500" font-family="Arial,sans-serif" transform="rotate(-10 37 52)">ai</text><path d="M20 92h60M70 84l10 8-10 8" fill="none" stroke="#8A4A00" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 -6)"/></svg></span><b data-hk="Sort the signals">Sound swipe</b><small data-hk="Swipe each sound: known or review">Swipe cards into piles</small></button>
     <button class="panel gn" data-go="search"><span class="ico"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="6" y="8" width="64" height="64" rx="8" fill="#fff" stroke="#1B3F14" stroke-width="5"/><g font-family="Arial,sans-serif" font-weight="700" font-size="17" fill="#1B3F14" text-anchor="middle"><text x="22" y="31">c</text><text x="38" y="31">a</text><text x="54" y="31">t</text><text x="22" y="50">s</text><text x="38" y="50">u</text><text x="54" y="50">n</text><text x="22" y="67">m</text><text x="38" y="67">o</text><text x="54" y="67">p</text></g><circle cx="66" cy="62" r="18" fill="rgba(255,255,255,.55)" stroke="#1B3F14" stroke-width="6"/><path d="M79 76l16 16" stroke="#1B3F14" stroke-width="9" stroke-linecap="round"/></svg></span><b data-hk="Hack the grid">Word search</b><small data-hk="Spot every secret word">Find and colour the words</small></button>
   </div>
   <div id="themePick"><span>Theme</span><button class="pill on" data-t="sky">Sky and blush</button><button class="pill" data-t="hack">Crypto hack</button></div>
@@ -457,17 +533,38 @@ html.portrait #homeGrid{grid-template-columns:1fr}
   </div>
 </div>
 
+<div id="swipeScreen">
+  <div id="swTutor">
+    <button class="pill" data-set="s1">Set 1</button><button class="pill" data-set="s2">Set 2</button><button class="pill" data-set="s3">Set 3</button><button class="pill" data-set="wk">This week's words</button>
+    <button class="pill end" id="swRestart">Restart</button><button class="pill" id="swUndo">&#x21B6; Undo</button>
+  </div>
+  <div id="swMain">
+    <div class="swPile ok" id="swL"><div class="swHead">&#x2714; Correct</div><div class="swStack"></div><div class="swCnt">0</div></div>
+    <div id="swCenter">
+      <div id="swDeck">
+        <div class="swc back b2"></div><div class="swc back b1"></div>
+        <div class="swc" id="swCard"></div>
+        <div id="swDone"></div>
+        <div id="swWait">Waiting for your tutor to choose...</div>
+      </div>
+      <div id="swBtns"><button class="big" id="swOk">&#x25C0; Correct</button><button class="big alt" id="swRev">Review &#x25B6;</button></div>
+    </div>
+    <div class="swPile rv" id="swR"><div class="swHead">&#x21BB; Review</div><div class="swStack"></div><div class="swCnt">0</div></div>
+  </div>
+</div>
+
 <div id="kartScreen">
   <div id="kartBar">
     <button class="pill" id="kartHear" title="Hear the word">🔊</button>
     <div id="kartSlots"></div>
     <span id="kartInfo"></span>
   </div>
-  <div id="kartTutor"><span id="kartWords"></span><button class="pill" id="kartHint">Hint: off</button><button class="pill" id="kartNew">New layout</button></div>
+  <div id="kartTutor"><span id="kartWords"></span><button class="pill" id="kartHint">Hint: off</button><button class="pill" id="kartNew">New layout</button><button class="pill" id="kartDriver">Driver: student</button><button class="pill" id="kartPlanFirst">Plan first: off</button></div>
   <div id="kartWrap">
     <canvas id="kartCv"></canvas>
     <div id="kartJoy"><i></i></div>
     <div id="kartHelp">Touch the screen and drag to drive</div>
+    <div id="kartPlanBar"><span>Plan your route: draw a line to each letter in order</span><button class="pill end" id="kartPlanClear">Clear</button><button class="big" id="kartGo">Go!</button></div>
     <div id="kartWait">Waiting for your tutor to choose a word...</div>
     <div id="kartWin"><b id="kwWord"></b><span>You spelled it!</span><button class="big" id="kwAgain">Go again</button></div>
   </div>
@@ -477,8 +574,8 @@ html.portrait #homeGrid{grid-template-columns:1fr}
   <img id="landPic" alt="Miss Bryony" width="150" height="150">
   <h2>Miss Bryony Tutoring</h2>
   <div id="landSub">Phonics</div>
-  <button class="big" id="newLesson">Start a lesson (tutor)</button>
-  <div class="small">Student? Type your code:</div>
+  <button id="newLesson" hidden></button>
+  <div class="small">Enter your student code:</div>
   <div class="codebox">
     <input class="codein" id="codeIn" maxlength="4" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go">
     <button class="big alt" id="codeGo">Go</button>
@@ -780,6 +877,7 @@ const canMove=()=>role==="tutor"||childMove!==false;
 function showScreen(name){
   screen=name; document.body.dataset.scr=name;
   if(typeof kartScreenChange==="function")kartScreenChange(name);
+  if(typeof swpScreenChange==="function")swpScreenChange(name);
   if(name==="memory"){
     if(role==="student"&&!state)startGame();
     else if(state)render(state);
@@ -882,7 +980,20 @@ const STK=(()=>{
     {id:'verygood',svg:(()=>{const p=[];for(let i=0;i<32;i++){const a=i*Math.PI/16,rr=i%2?58:68;p.push((100+rr*Math.cos(a)).toFixed(1)+','+(82+rr*Math.sin(a)).toFixed(1));}return '<polygon points="'+p.join(' ')+'" fill="#ff8f2e" stroke="#ff8f2e" stroke-width="8" stroke-linejoin="round"/><circle cx="100" cy="82" r="46" fill="#ffc928"/>'+face(100,86,1.3);})()+txt('VERY GOOD!')}
   ];
   const art=s=>'<span class="stkart"><svg viewBox="0 0 200 205" role="img" aria-label="'+s.id+'">'+s.svg+'</svg></span>';
-  return {list,art,by:id=>list.find(s=>s.id===id)};
+  const T2=(t,y,s,x)=>'<text x="'+(x||100)+'" y="'+y+'" text-anchor="middle" font-size="'+s+'" fill="#1d1428">'+t+'</text>';
+  const scal=(cy,r1,r2,fill)=>{const p=[];for(let i=0;i<32;i++){const a=i*Math.PI/16,r=i%2?r1:r2;p.push((100+r*Math.cos(a)).toFixed(1)+','+(cy+r*Math.sin(a)).toFixed(1));}return '<polygon points="'+p.join(' ')+'" fill="'+fill+'"/>';};
+  const HL=[
+    {id:'h-great',svg:star(100,76,64,'#ffc928')+'<path d="M62 54q10-18 30-20" stroke="#fff6c8" stroke-width="7" fill="none" stroke-linecap="round"/>'+face(100,84,1.25)+T2('GREAT!',188,40)},
+    {id:'h-jobgood',svg:T2('JOB',88,68)+T2('GOOD',160,68)+star(172,28,9,'#ffc928')+star(150,14,6,'#ffc928')},
+    {id:'h-crab',svg:T2('EXCELLENT!',34,26)+'<g stroke="#e8632a" stroke-width="7" stroke-linecap="round" fill="none"><path d="M62 146l-18 28M78 154l-12 30M138 146l18 28M122 154l12 30"/><path d="M64 112Q28 104 34 72M136 112Q172 104 166 72"/></g><circle cx="34" cy="64" r="17" fill="#ff8a4c"/><circle cx="166" cy="64" r="17" fill="#ff8a4c"/><path d="M34 46l-6 14h12z" fill="#e8632a"/><path d="M166 46l-6 14h12z" fill="#e8632a"/><ellipse cx="100" cy="124" rx="52" ry="38" fill="#ff8a4c"/>'+face(100,124,1.3)},
+    {id:'h-greatjob',svg:T2('GREAT',92,40,76)+T2('JOB',148,52,52)+'<polygon points="178,38 148,104 168,104 154,166 194,92 172,92" fill="#ffd21e" stroke="#e5a800" stroke-width="4" stroke-linejoin="round"/>'},
+    {id:'h-cactus',svg:'<rect x="30" y="50" width="42" height="80" rx="21" fill="#2fb59a"/><path d="M41 60v62M51 56v68M61 60v62" stroke="#1f8f78" stroke-width="3" fill="none"/><path d="M24 132h54l-8 46H32z" fill="#ff8f3a"/><rect x="18" y="124" width="66" height="14" rx="5" fill="#ff7a1f"/>'+face(51,156,.8)+T2('Nice',94,36,142)+T2('Work',138,36,142)},
+    {id:'h-rainbow',svg:'<g fill="none" stroke-width="13" stroke-linecap="butt"><path d="M24 140A76 76 0 0 1 176 140" stroke="#ff5a5a"/><path d="M37 140A63 63 0 0 1 163 140" stroke="#ffb347"/><path d="M50 140A50 50 0 0 1 150 140" stroke="#ffe14d"/><path d="M63 140A37 37 0 0 1 137 140" stroke="#5ac86a"/><path d="M76 140A24 24 0 0 1 124 140" stroke="#5aa7ff"/></g><ellipse cx="30" cy="144" rx="28" ry="15" fill="#fff"/><ellipse cx="170" cy="144" rx="28" ry="15" fill="#fff"/>'+T2('AWESOME!',192,30)},
+    {id:'h-badge',svg:scal(70,50,60,'#ffb21e')+'<circle cx="100" cy="70" r="40" fill="#ffd54a"/><path d="M72 120l-14 50 22-12 10 18 6-50z" fill="#e5484d"/><path d="M128 120l14 50-22-12-10 18-6-50z" fill="#e5484d"/>'+face(100,72,1.2)+T2('YOU DID IT!',198,28)},
+    {id:'h-starwork',svg:star(66,26,11,'#ffc928')+star(100,20,12,'#ffc928')+star(134,26,11,'#ffc928')+T2('STAR',104,70)+T2('WORK',172,60)},
+    {id:'h-trophy',svg:'<path d="M60 40h-18q-6 34 24 40" fill="none" stroke="#ffb21e" stroke-width="10" stroke-linecap="round"/><path d="M140 40h18q6 34-24 40" fill="none" stroke="#ffb21e" stroke-width="10" stroke-linecap="round"/><path d="M62 24h76v42a38 38 0 0 1-76 0z" fill="#ffc928"/><path d="M72 34v30" stroke="#fff6c8" stroke-width="7" stroke-linecap="round"/><rect x="92" y="104" width="16" height="22" fill="#ffb21e"/><rect x="66" y="124" width="68" height="16" rx="4" fill="#3a3a48"/><rect x="54" y="138" width="92" height="14" rx="4" fill="#2a2a36"/>'+face(100,62,1.15)+T2('GREAT!',190,38)}
+  ];
+  return {get list(){return HACK?HL:list;},art,by:id=>list.concat(HL).find(s=>s.id===id)};
 })();
 const stkLayer=$("stkLayer"); let stkTimer=0, stkSeen="";
 const SPARK='<svg viewBox="0 0 40 40"><path d="M20 0q2 18 20 20-18 2-20 20-2-18-20-20 18-2 20-20z" fill="#fff"/></svg>';
@@ -912,7 +1023,8 @@ $("stickerBtn").onclick=()=>T.put("sticker",{s:"pick",t:Date.now()});
 function startSync(){
   T.watch("screen",v=>showScreen(v||"home"));
   T.watch("theme",v=>applyTheme(v==="hack"));
-  T.watch("kart/cfg",kOnCfg);T.watch("kart/prog",kOnProg);T.watch("kart/car",kOnCar);T.watch("kart/hint",v=>{K.hint=!!v;kHud();});
+  T.watch("kart/driver",kOnDriver);T.watch("kart/phase",kOnPhase);T.watch("kart/plan",kOnPlan);T.watch("kart/planFirst",v=>{K.planFirst=!!v;kHud();});T.watch("kart/cfg",kOnCfg);T.watch("kart/prog",kOnProg);T.watch("kart/car",kOnCar);T.watch("kart/hint",v=>{K.hint=!!v;kHud();});
+  T.watch("swipe/cfg",v=>{SPW.cfg=(v&&v.set)?v:null;SPW.prev=null;SPW.prevKey="";swpRender();});T.watch("swipe/log",v=>{SPW.log=v||{};swpRender();});
   T.watch("sticker",stkRender);
   T.watch("weekly",applyWeekly);
   T.watch("table/set",v=>{setIdx=v||0;renderTabs();renderTray();});
@@ -1032,8 +1144,7 @@ window.addEventListener("resize",()=>{if(HACK)rainOn(true);});
 
 
 /*KART*/
-if(!CanvasRenderingContext2D.prototype.roundRect)CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,r){r=Math.min(r,w/2,h/2);this.moveTo(x+r,y);this.arcTo(x+w,y,x+w,y+h,r);this.arcTo(x+w,y+h,x,y+h,r);this.arcTo(x,y+h,x,y,r);this.arcTo(x,y,x+w,y,r);this.closePath();};
-const KW=1000,KH=640,ROAD=74;
+const KW=1000,KH=640,ROAD=104;
 const KNODE={A:[120,110],B:[500,90],C:[880,110],D:[150,320],E:[500,330],F:[850,320],G:[120,530],H:[500,550],I:[880,530]};
 const KEDGE=[["A","B",36],["B","C",-36],["C","F",30],["F","I",-30],["I","H",36],["H","G",-36],["G","D",30],["D","A",-30],["B","E",28],["E","H",-28],["D","E",34],["E","F",-34],["A","E",-50],["I","E",50]];
 function kBez(a,b,k){const dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy),nx=-dy/L,ny=dx/L;return [a,[a[0]+dx/3+nx*k,a[1]+dy/3+ny*k],[a[0]+dx*2/3-nx*k,a[1]+dy*2/3-ny*k],b];}
@@ -1056,8 +1167,9 @@ function kLayout(cfg){
   return {units,objs};
 }
 const K={cfg:null,key:"",units:[],objs:[],taken:new Set(),list:[],miss:0,done:false,car:{x:KSTART.x,y:KSTART.y,a:KSTART.a,v:0},tcar:null,tgt:null,
-  jx:0,jy:0,keys:new Set(),fx:[],hint:false,prog:null,run:false,raf:0,last:0,sent:0,bg:null,bgDirty:true,sc:1,ox:0,oy:0};
+  driver:"student",phase:"drive",planFirst:false,plan:{},planCur:null,planPtr:null,planSent:0,jx:0,jy:0,keys:new Set(),fx:[],hint:false,prog:null,run:false,raf:0,last:0,sent:0,bg:null,bgDirty:true,sc:1,ox:0,oy:0};
 const kcv=$("kartCv"),kcx=kcv.getContext("2d");
+function kStart(w){T.put("kart/plan",null);K.plan={};T.put("kart/phase",K.planFirst?"plan":"drive");T.put("kart/cfg",kMk(w));}
 function kMk(w){return {w:w[0],p:w[1],seed:(Date.now()%1000003),t:Date.now()};}
 function kReset(){
   K.taken=new Set();K.list=[];K.miss=0;K.done=false;K.car={x:KSTART.x,y:KSTART.y,a:KSTART.a,v:0};K.tcar={x:KSTART.x,y:KSTART.y,a:KSTART.a};K.tgt=null;K.fx=[];
@@ -1066,38 +1178,59 @@ function kOnCfg(v){
   if(!v||!v.p){K.cfg=null;K.key="";K.units=[];K.objs=[];kHud();return;}
   const key=v.seed+"|"+v.p; if(key===K.key&&K.cfg)return;
   K.cfg=v;K.key=key;const L=kLayout(v);K.units=L.units;K.objs=L.objs;kReset();
-  if(role==="student")T.put("kart/prog",{k:K.key,m:0,d:0});
+  if(role===K.driver)T.put("kart/prog",{k:K.key,m:0,d:0});
   else if(K.prog)kOnProg(K.prog);
   kHud();kChips();
 }
 function kOnProg(v){
-  K.prog=v; if(role!=="tutor")return;
-  if(!v||v.k!==K.key){K.taken=new Set();K.miss=0;K.done=false;kHud();return;}
-  const t=Array.isArray(v.t)?v.t:Object.values(v.t||{});
-  K.taken=new Set(t);K.list=t;K.miss=v.m||0;K.done=!!v.d;kHud();
+  K.prog=v; if(role===K.driver)return;
+  if(!v||v.k!==K.key){K.taken=new Set();K.list=[];K.miss=0;K.done=false;kHud();return;}
+  const t=Array.isArray(v.t)?v.t:Object.values(v.t||{}),pn=K.taken.size,wd=K.done;
+  K.taken=new Set(t);K.list=t;K.miss=v.m||0;K.done=!!v.d;
+  if(role==="student"&&t.length>pn&&K.units[t.length-1])speak(K.units[t.length-1].s);
+  if(role==="student"&&K.done&&!wd&&K.cfg)setTimeout(()=>speak(K.cfg.w),700);
+  kHud();
 }
-function kOnCar(v){if(role!=="tutor"||!v||v.k!==K.key)return;K.tgt=v;if(!K.tcar)K.tcar={x:v.x,y:v.y,a:v.a};}
+function kOnCar(v){if(role===K.driver||!v||v.k!==K.key)return;K.tgt=v;if(!K.tcar)K.tcar={x:v.x,y:v.y,a:v.a};}
+function kOnDriver(v){
+  const nd=v==="tutor"?"tutor":"student";if(nd===K.driver){kHud();return;}
+  const was=role===K.driver;K.driver=nd;
+  if(role===K.driver&&!was){const src=K.tcar||K.car;K.car={x:src.x,y:src.y,a:src.a,v:0};const pv=K.prog;
+    if(pv&&pv.k===K.key){const t=Array.isArray(pv.t)?pv.t:Object.values(pv.t||{});K.list=t.slice();K.taken=new Set(t);K.miss=pv.m||0;K.done=!!pv.d;}}
+  else if(was&&role!==K.driver){K.tcar={x:K.car.x,y:K.car.y,a:K.car.a};K.tgt=null;}
+  kHud();
+}
+function kOnPhase(v){K.phase=v==="plan"?"plan":"drive";kHud();}
+function kOnPlan(v){K.plan=v||{};}
 function kHud(){
   const n=K.taken.size;
   $("kartSlots").innerHTML=K.units.map((u,i)=>'<span class="kslot'+(i<n?" got":i===n?" next":"")+'">'+(i<n?u.s:"")+'</span>').join("");
-  $("kartInfo").textContent=role==="tutor"&&K.cfg?("Wrong letters: "+K.miss):"";
+  $("kartInfo").textContent=K.cfg&&(role==="tutor"||K.miss)?("Wrong letters: "+K.miss):"";
   $("kartWait").classList.toggle("on",!K.cfg);
   $("kartWin").classList.toggle("on",!!(K.cfg&&K.done));
   $("kwWord").textContent=K.cfg?K.cfg.w:"";
   $("kartHint").textContent="Hint: "+(K.hint?"on":"off");
+  $("kartDriver").textContent="Driver: "+(K.driver==="tutor"?"tutor":"student");
+  $("kartPlanFirst").textContent="Plan first: "+(K.planFirst?"on":"off");
+  $("kartWrap").classList.toggle("plan",K.phase==="plan"&&!!K.cfg);
+  const ht=$("kartHelp");ht.textContent=role===K.driver?"Touch the screen and drag to drive. Grass slows you down!":"";ht.classList.toggle("none",role!==K.driver);
 }
 function kChips(){
   $("kartWords").innerHTML=WORDS.map((w,i)=>'<button class="pill'+(K.cfg&&K.cfg.w===w[0]?" on":"")+'" data-i="'+i+'">'+w[0]+'</button>').join("");
 }
-$("kartWords").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||role!=="tutor")return;T.put("kart/cfg",kMk(WORDS[+b.dataset.i]));});
-$("kartNew").onclick=()=>{if(role==="tutor"&&K.cfg)T.put("kart/cfg",kMk([K.cfg.w,K.cfg.p]));};
+$("kartWords").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||role!=="tutor")return;kStart(WORDS[+b.dataset.i]);});
+$("kartNew").onclick=()=>{if(role==="tutor"&&K.cfg)kStart([K.cfg.w,K.cfg.p]);};
+$("kartDriver").onclick=()=>{if(role==="tutor")T.put("kart/driver",K.driver==="tutor"?"student":"tutor");};
+$("kartPlanFirst").onclick=()=>{if(role==="tutor")T.put("kart/planFirst",!K.planFirst);};
+$("kartGo").onclick=()=>T.put("kart/phase","drive");
+$("kartPlanClear").onclick=()=>{K.plan={};T.put("kart/plan",null);};
 $("kartHint").onclick=()=>{if(role==="tutor")T.put("kart/hint",!K.hint);};
-$("kwAgain").onclick=()=>{if(K.cfg)T.put("kart/cfg",kMk([K.cfg.w,K.cfg.p]));};
+$("kwAgain").onclick=()=>{if(K.cfg)kStart([K.cfg.w,K.cfg.p]);};
 $("kartHear").onclick=()=>{if(K.cfg)speak(K.cfg.w,true);};
 function kartScreenChange(name){
   if(name==="kart"){
     K.run=true;
-    if(role==="tutor"&&!K.cfg)T.put("kart/cfg",kMk(WORDS[0]));
+    if(role==="tutor"&&!K.cfg)kStart(WORDS[0]);
     kChips();kHud();
     if(!K.raf){K.last=performance.now();K.raf=requestAnimationFrame(kLoop);}
   }else K.run=false;
@@ -1105,8 +1238,12 @@ function kartScreenChange(name){
 function kartDirty(){K.bgDirty=true;}
 /* joystick */
 const kwrap=$("kartWrap"),kjoy=$("kartJoy");let kptr=null,kor=null;
+function kWorld(e){const r=kcv.getBoundingClientRect(),bx=(e.clientX-r.left)/r.width*kcv.width,by=(e.clientY-r.top)/r.height*kcv.height;return [Math.round((bx-K.ox)/K.sc),Math.round((by-K.oy)/K.sc)];}
+function kPlanSend(force){const c=K.planCur;if(!c)return;const now=performance.now();if(!force&&now-K.planSent<150)return;K.planSent=now;T.put("kart/plan/"+c.id,{p:c.p.slice()});}
 kwrap.addEventListener("pointerdown",e=>{
-  if(role!=="student"||K.done||!K.cfg)return; e.preventDefault();
+  if(!K.cfg)return;
+  if(K.phase==="plan"){if(e.target.closest("#kartPlanBar"))return;e.preventDefault();try{kwrap.setPointerCapture(e.pointerId);}catch(_){}K.planPtr=e.pointerId;const w=kWorld(e);K.planCur={id:Date.now().toString(36)+Math.random().toString(36).slice(2,4),p:[w[0],w[1]]};return;}
+  if(role!==K.driver||K.done)return; e.preventDefault();
   try{kwrap.setPointerCapture(e.pointerId);}catch(_){}
   kptr=e.pointerId;kor={x:e.clientX,y:e.clientY};
   const r=kwrap.getBoundingClientRect(),s=STAGE.s||1;
@@ -1114,12 +1251,13 @@ kwrap.addEventListener("pointerdown",e=>{
   $("kartHelp").classList.add("off");
 });
 kwrap.addEventListener("pointermove",e=>{
+  if(K.planCur&&e.pointerId===K.planPtr){const w=kWorld(e),p=K.planCur.p,n=p.length;if(Math.hypot(w[0]-p[n-2],w[1]-p[n-1])>5){p.push(w[0],w[1]);kPlanSend(false);}return;}
   if(e.pointerId!==kptr)return;
   const s=STAGE.s||1,R=55*s;let dx=e.clientX-kor.x,dy=e.clientY-kor.y;const d=Math.hypot(dx,dy);
   if(d>R){dx*=R/d;dy*=R/d;}
   K.jx=dx/R;K.jy=dy/R;kjoy.firstElementChild.style.transform="translate("+(dx/s)+"px,"+(dy/s)+"px)";
 });
-const kEnd=e=>{if(e.pointerId!==kptr)return;kptr=null;K.jx=0;K.jy=0;kjoy.style.display="none";};
+const kEnd=e=>{if(K.planCur&&e.pointerId===K.planPtr){kPlanSend(true);K.plan=Object.assign({},K.plan,{[K.planCur.id]:{p:K.planCur.p.slice()}});K.planCur=null;K.planPtr=null;return;}if(e.pointerId!==kptr)return;kptr=null;K.jx=0;K.jy=0;kjoy.style.display="none";};
 kwrap.addEventListener("pointerup",kEnd);kwrap.addEventListener("pointercancel",kEnd);
 window.addEventListener("keydown",e=>{const k=e.key.length===1?e.key.toLowerCase():e.key;if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight","w","a","s","d"].includes(k)){K.keys.add(k);if(document.body.dataset.scr==="kart")e.preventDefault();}});
 window.addEventListener("keyup",e=>{K.keys.delete(e.key.length===1?e.key.toLowerCase():e.key);});
@@ -1171,7 +1309,7 @@ function kTile(c,o,now,next){
   c.fillStyle=col[2];c.font="bold 38px "+K.font;c.textAlign="center";c.textBaseline="middle";c.fillText(o.s,o.x+(bad?Math.sin(now/30)*3:0),y+h/2+2);
 }
 function kKart(c,p,now){
-  c.save();c.translate(p.x,p.y);c.rotate(p.a);
+  c.save();c.translate(p.x,p.y);c.rotate(p.a);c.scale(1.2,1.2);
   c.fillStyle="rgba(0,0,0,.25)";c.beginPath();c.ellipse(2,5,26,17,0,0,7);c.fill();
   c.fillStyle="#222";[[-15,-17],[11,-17],[-15,9],[11,9]].forEach(w=>{c.beginPath();c.roundRect(w[0],w[1],9,9,3);c.fill();});
   c.fillStyle=HACK?"#06150E":"#E25B7A";c.strokeStyle=HACK?"#00FF9C":"#4A1020";c.lineWidth=3;c.beginPath();c.roundRect(-22,-12,44,24,9);c.fill();c.stroke();
@@ -1186,37 +1324,144 @@ function kLoop(now){
   if(!K.bg){K.raf=requestAnimationFrame(kLoop);return;}
   K.font=getComputedStyle($("stage")).fontFamily;
   let car=K.car;
-  if(role==="student"&&K.cfg){
+  if(role===K.driver&&K.cfg&&K.phase==="drive"){
     let jx=K.jx,jy=K.jy;
     if(K.keys.size){jx=((K.keys.has("ArrowRight")||K.keys.has("d"))?1:0)-((K.keys.has("ArrowLeft")||K.keys.has("a"))?1:0);jy=((K.keys.has("ArrowDown")||K.keys.has("s"))?1:0)-((K.keys.has("ArrowUp")||K.keys.has("w"))?1:0);const l=Math.hypot(jx,jy);if(l>1){jx/=l;jy/=l;}}
-    const m=Math.min(1,Math.hypot(jx,jy)),on=kOn(car.x,car.y),vmax=on?270:100;
-    if(m>.12&&!K.done){let d=Math.atan2(jy,jx)-car.a;d=Math.atan2(Math.sin(d),Math.cos(d));const r=6.5*dt;car.a+=Math.max(-r,Math.min(r,d));car.v+=(vmax*m-car.v)*Math.min(1,6*dt);}
+    const m=Math.min(1,Math.hypot(jx,jy)),on=kOn(car.x,car.y),vmax=on?215:55;
+    if(m>.12&&!K.done){let d=Math.atan2(jy,jx)-car.a;d=Math.atan2(Math.sin(d),Math.cos(d));const r=5.5*dt;car.a+=Math.max(-r,Math.min(r,d));car.v+=(vmax*m-car.v)*Math.min(1,5*dt);}
     else car.v+=(0-car.v)*Math.min(1,5*dt);
-    if(car.v>vmax)car.v+=(vmax-car.v)*Math.min(1,10*dt);
+    if(car.v>vmax)car.v+=(vmax-car.v)*Math.min(1,12*dt);
     car.x=Math.max(14,Math.min(KW-14,car.x+Math.cos(car.a)*car.v*dt));car.y=Math.max(14,Math.min(KH-14,car.y+Math.sin(car.a)*car.v*dt));
     if(car.v>50&&Math.random()<.5)K.fx.push({x:car.x-Math.cos(car.a)*20,y:car.y-Math.sin(car.a)*20,vx:(Math.random()-.5)*30,vy:(Math.random()-.5)*30,l:.5,c:on?(HACK?"#00FF9C":"#E8C08E"):(HACK?"#0F9060":"#7FBF6A")});
     if(!K.done)for(const o of K.objs){
-      if(K.taken.has(o.id)||Math.hypot(o.x-car.x,o.y-car.y)>42)continue;
+      if(K.taken.has(o.id)||Math.hypot(o.x-car.x,o.y-car.y)>46)continue;
       const need=K.units[K.taken.size];
       if(need&&o.s===need.s){
-        K.taken.add(o.id);K.list.push(o.id);speak(o.s);
+        K.taken.add(o.id);K.list.push(o.id);speak(o.s,true);
         for(let i=0;i<14;i++){const a=i/14*6.283;K.fx.push({x:o.x,y:o.y,vx:Math.cos(a)*120,vy:Math.sin(a)*120,l:.7,c:"#FFD400"});}
-        if(K.taken.size>=K.units.length){K.done=true;setTimeout(()=>speak(K.cfg.w),700);}
+        if(K.taken.size>=K.units.length){K.done=true;setTimeout(()=>speak(K.cfg.w,true),700);}
         T.put("kart/prog",{k:K.key,t:K.list.slice(),m:K.miss,d:K.done?1:0});kHud();
       }else if(now>(o.cool||0)){o.cool=now+1200;o.bad=now;K.miss++;T.put("kart/prog",{k:K.key,t:K.list.slice(),m:K.miss,d:0});}
     }
     if(now-K.sent>120){K.sent=now;T.put("kart/car",{k:K.key,x:Math.round(car.x),y:Math.round(car.y),a:+car.a.toFixed(2)});}
-  }else if(role==="tutor"&&K.tgt){
+  }else if(role!==K.driver&&K.tgt){
     const t=K.tgt,p=K.tcar||(K.tcar={x:t.x,y:t.y,a:t.a});
     p.x+=(t.x-p.x)*.25;p.y+=(t.y-p.y)*.25;let d=t.a-p.a;d=Math.atan2(Math.sin(d),Math.cos(d));p.a+=d*.3;car=p;
-  }else if(role==="tutor")car=K.tcar||K.car;
+  }else if(role!==K.driver)car=K.tcar||K.car;
   kcx.setTransform(1,0,0,1,0,0);kcx.clearRect(0,0,kcv.width,kcv.height);kcx.drawImage(K.bg,0,0);
   kcx.setTransform(K.sc,0,0,K.sc,K.ox,K.oy);
+  const ps=Object.values(K.plan||{}).map(s=>Array.isArray(s.p)?s.p:Object.values(s.p||{}));if(K.planCur)ps.push(K.planCur.p);
+  if(ps.length){kcx.save();kcx.lineCap="round";kcx.lineJoin="round";kcx.lineWidth=11;kcx.strokeStyle=HACK?"rgba(0,229,255,.9)":"rgba(40,110,230,.8)";kcx.setLineDash(K.phase==="plan"?[]:[1,20]);
+    ps.forEach(p=>{if(p.length<2)return;kcx.beginPath();kcx.moveTo(p[0],p[1]);if(p.length===2)kcx.lineTo(p[0]+.1,p[1]);for(let i=2;i<p.length;i+=2)kcx.lineTo(p[i],p[i+1]);kcx.stroke();});kcx.restore();}
   const nextS=K.units[K.taken.size]&&K.units[K.taken.size].s;
   K.objs.forEach(o=>{if(!K.taken.has(o.id))kTile(kcx,o,now,o.s===nextS);});
   K.fx=K.fx.filter(f=>(f.l-=dt)>0);K.fx.forEach(f=>{f.x+=f.vx*dt;f.y+=f.vy*dt;kcx.globalAlpha=Math.max(0,f.l*1.6);kcx.fillStyle=f.c;kcx.beginPath();kcx.arc(f.x,f.y,5,0,7);kcx.fill();});kcx.globalAlpha=1;
   if(K.cfg)kKart(kcx,car,now);
   K.raf=requestAnimationFrame(kLoop);
+}
+
+
+/*SWIPE*/
+const SWP1="m a s d t i n p g o c k u b f e l h r j v y w z x sh th ch qu ng nk ck".split(" ").map((s,i)=>({id:"s1-"+i,s,k:"s",h:""}));
+const SWP2=[["ay","may I play?"],["ee","what can you see?"],["igh","fly high"],["ow","blow the snow"],["oo","poo at the zoo"],["oo","look at a book"],["ar","start the car"],["or","shut the door"],["air","that's not fair"],["ir","whirl and twirl"],["ou","shout it out"],["oy","toy for a boy"]].map((a,i)=>({id:"s2-"+i,s:a[0],k:"s",h:a[1]}));
+const SWP3=[["ea","cup of tea"],["oi","spoil the boy"],["a_e","make a cake"],["i_e","nice smile"],["o_e","phone home"],["u_e","huge brute"],["aw","yawn at dawn"],["are","care and share"],["ur","nurse with a purse"],["er","a better letter"],["ow","brown cow"],["ai","snail in the rain"],["oa","goat in a boat"],["ew","chew and stew"],["ire","fire, fire!"],["ear","hear with your ear"],["ure","sure it's pure"]].map((a,i)=>({id:"s3-"+i,s:a[0],k:"s",h:a[1]}));
+const swpWords=()=>WORDS.map(w=>({id:"w-"+w[0],s:w[0],p:w[1],k:"w",h:""}));
+const SPW={cfg:null,log:{},prevKey:"",prev:null,busy:false,off:0,cur:null};
+function swpDeck(cfg){
+  const all=[].concat(SWP1,SWP2,SWP3,swpWords());let cards;
+  if(cfg.set==="s1")cards=SWP1;else if(cfg.set==="s2")cards=SWP2;else if(cfg.set==="s3")cards=SWP3;else if(cfg.set==="wk")cards=swpWords();
+  else{const ids=Array.isArray(cfg.ids)?cfg.ids:Object.values(cfg.ids||{});cards=ids.map(id=>all.find(c=>c.id===id)).filter(Boolean);}
+  const rng=kRng(cfg.seed|0),a=cards.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;
+}
+function swpFind(id){return [].concat(SWP1,SWP2,SWP3,swpWords()).find(c=>c.id===id);}
+function swpBold(h,s){
+  if(s.includes("_")){return h.replace(new RegExp("\\b(\\w*?)("+s[0]+")([^aeiou\\W])(e)\\b","gi"),"$1<b>$2</b>$3<b>$4</b>");}
+  return h.replace(new RegExp(s,"gi"),m=>"<b>"+m+"</b>");
+}
+function swpInner(c){
+  let t;
+  if(c.k==="w")t='<div class="swt word">'+colouredWord(c.s,c.p)+'</div>';
+  else if(c.s.includes("_")){const q=c.s.split("_");t='<div class="swt">'+q[0]+'<span class="gap"></span>'+q[1]+'</div>';}
+  else t='<div class="swt">'+c.s+'</div>';
+  return '<i class="tag l">&#x2714; Correct</i><i class="tag r">Review</i>'+t+(c.h?'<div class="swh">'+swpBold(c.h,c.s)+'</div>':'');
+}
+function swpClass(c){return c.k==="w"?"swc w":"swc "+kind(c.s);}
+function swpRender(){
+  const cfg=SPW.cfg,card=$("swCard");
+  $("swWait").classList.toggle("on",!cfg);
+  if(!cfg){card.style.display="none";return;}
+  const deck=swpDeck(cfg),log=SPW.log||{},keys=Object.keys(log).sort();
+  const done=new Set(keys.map(k=>log[k].c));
+  const L=keys.filter(k=>log[k].d==="L").map(k=>log[k].c),R=keys.filter(k=>log[k].d==="R").map(k=>log[k].c);
+  const top=deck.find(c=>!done.has(c.id)),lastKey=keys[keys.length-1]||"";
+  if(lastKey&&lastKey!==SPW.prevKey&&SPW.prev&&log[lastKey].c===SPW.prev.id)swpGhost(SPW.prev,log[lastKey].d,SPW.off);
+  SPW.off=0;SPW.prevKey=lastKey;SPW.busy=false;SPW.cur=top||null;
+  [["swL",L],["swR",R]].forEach(([id,arr])=>{
+    const p=$(id);p.querySelector(".swCnt").textContent=arr.length;
+    p.querySelector(".swStack").innerHTML=arr.slice(-3).map((cid,i,a)=>{const c=swpFind(cid);const k=a.length-1-i;return '<i style="transform:translate(-50%,-50%) translate('+(k*5)+'px,'+(-k*6)+'px) rotate('+((i%2?1:-1)*(k*3))+'deg);z-index:'+(i+1)+'">'+(c?(c.s.replace("_","·")):"")+'</i>';}).join("");
+  });
+  $("swUndo").disabled=!keys.length;
+  const dn=$("swDone");
+  if(top){
+    dn.classList.remove("on");card.style.display="";
+    const html=swpInner(top),cls=swpClass(top);
+    if(!SPW.prev||SPW.prev.id!==top.id){card.className=cls+" swin";}else card.className=cls;
+    card.innerHTML=html;card.style.transition="none";card.style.transform="";card.style.setProperty("--l",0);card.style.setProperty("--r",0);
+    SPW.prev={id:top.id,html,cls};
+  }else{
+    card.style.display="none";SPW.prev=null;
+    const rc=R.map(swpFind).filter(Boolean);
+    dn.innerHTML='<b>All done!</b><div style="font-size:1.4rem">&#x2714; '+L.length+' correct &nbsp; &#x21BB; '+R.length+' to review</div>'+(rc.length?'<div class="chips2">'+rc.map(c=>"<span>"+c.s.replace("_","-")+"</span>").join("")+'</div>':'<div style="font-size:1.4rem">Amazing, nothing to review!</div>')+'<div class="row tonly">'+(rc.length?'<button class="pill" id="swPrac">Practise the review pile</button>':'')+'<button class="pill" id="swAgain">Start again</button></div>';
+    dn.classList.add("on");
+    const pr=$("swPrac");if(pr)pr.onclick=()=>swpSet("rev",R);
+    $("swAgain").onclick=()=>swpSet(cfg.set,cfg.ids);
+  }
+  document.querySelectorAll("#swTutor [data-set]").forEach(b=>b.classList.toggle("on",b.dataset.set===cfg.set));
+}
+function swpGhost(prev,d,off){
+  const g=document.createElement("div");g.className=prev.cls+" ghost";g.innerHTML=prev.html;
+  g.style.setProperty("--l",d==="L"?1:0);g.style.setProperty("--r",d==="R"?1:0);
+  g.style.transform="translate(-50%,-50%) translate("+off+"px,0) rotate("+(off/18)+"deg)";
+  $("swDeck").appendChild(g);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{const x=d==="L"?-700:700;g.style.transform="translate(-50%,-50%) translate("+x+"px,40px) rotate("+(x/14)+"deg)";g.style.opacity="0";}));
+  setTimeout(()=>g.remove(),600);
+}
+function swpCommit(d,off){
+  const top=SPW.cur;if(!top||SPW.busy||!SPW.cfg)return;
+  SPW.busy=true;SPW.off=off||0;
+  T.put("swipe/log/"+Date.now()+Math.random().toString(36).slice(2,4),{c:top.id,d,t:Date.now()});
+  setTimeout(()=>{SPW.busy=false;},1500);
+}
+function swpSet(set,ids){
+  if(role!=="tutor")return;
+  const cfg={set,seed:Date.now()%1000003,t:Date.now()};
+  if(set==="rev"){cfg.ids=Array.isArray(ids)?ids:Object.values(ids||{});}
+  T.put("swipe/log",null);T.put("swipe/cfg",cfg);
+}
+$("swTutor").addEventListener("click",e=>{const b=e.target.closest("[data-set]");if(b)swpSet(b.dataset.set);});
+$("swRestart").onclick=()=>{if(SPW.cfg)swpSet(SPW.cfg.set,SPW.cfg.ids);};
+$("swUndo").onclick=()=>{if(role!=="tutor")return;const ks=Object.keys(SPW.log||{}).sort();if(ks.length)T.put("swipe/log/"+ks[ks.length-1],null);};
+$("swOk").onclick=()=>swpCommit("L",-160);
+$("swRev").onclick=()=>swpCommit("R",160);
+let swDrag=null;const swCardEl=$("swCard");
+swCardEl.addEventListener("pointerdown",e=>{if(!SPW.cur||SPW.busy)return;e.preventDefault();try{swCardEl.setPointerCapture(e.pointerId);}catch(_){}swDrag={id:e.pointerId,x:e.clientX,dx:0,moved:false};swCardEl.style.transition="none";});
+swCardEl.addEventListener("pointermove",e=>{
+  if(!swDrag||e.pointerId!==swDrag.id)return;
+  const dx=(e.clientX-swDrag.x)/(STAGE.s||1);swDrag.dx=dx;if(Math.abs(dx)>6)swDrag.moved=true;
+  swCardEl.style.transform="translate(-50%,-50%) translate("+dx+"px,0) rotate("+(dx/18)+"deg)";
+  swCardEl.style.setProperty("--l",Math.max(0,Math.min(1,-dx/110)));swCardEl.style.setProperty("--r",Math.max(0,Math.min(1,dx/110)));
+});
+const swUp=e=>{
+  if(!swDrag||e.pointerId!==swDrag.id)return;const d=swDrag;swDrag=null;
+  if(Math.abs(d.dx)>110)swpCommit(d.dx<0?"L":"R",d.dx);
+  else{swCardEl.style.transition="transform .25s";swCardEl.style.transform="";swCardEl.style.setProperty("--l",0);swCardEl.style.setProperty("--r",0);if(!d.moved&&SPW.cur&&SPW.cur.k==="w")speak(SPW.cur.s,true);}
+};
+swCardEl.addEventListener("pointerup",swUp);swCardEl.addEventListener("pointercancel",swUp);
+window.addEventListener("keydown",e=>{if(document.body.dataset.scr!=="swipe")return;if(e.key==="ArrowLeft"){swpCommit("L",-160);}else if(e.key==="ArrowRight"){swpCommit("R",160);}});
+function swpScreenChange(name){
+  if(name!=="swipe")return;
+  if(role==="tutor"&&!SPW.cfg)swpSet("s1");
+  swpRender();
 }
 
 $("landPic").src=$("miss").src;
@@ -1418,6 +1663,7 @@ async function boot(){
 const PIN_HASH="e82a7cb308b2c445edec66f95212070c5129ee984d15a5a9c21528cc476e36ce";
 async function sha256(s){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");}
 $("newLesson").onclick=()=>{$("pinIn").value="";$("pinHint").textContent="";$("pinOv").classList.remove("hide");setTimeout(()=>$("pinIn").focus(),50);};
+$("landPic").onclick=()=>$("newLesson").onclick();
 $("pinCancel").onclick=()=>$("pinOv").classList.add("hide");
 async function tryPin(){
   const v=$("pinIn").value.trim(); if(!v)return;
