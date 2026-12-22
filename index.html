@@ -922,7 +922,8 @@ function startGame(){
   order=shuffle(idx); ti=0; state.target=order[0]; lastStatus="playing"; locked=false;
   push(); speak(WORDS[order[0]][0]);
 }
-function push(){render(state);T.publish(state);}
+function push(){state.order=order;state.ti=ti;render(state);T.publish(state);}
+let studentOn=false;
 let lastAct=null;
 function applyAction(a){
   if(role!=="student"||!state||state.status!=="playing"||!a)return;
@@ -991,6 +992,7 @@ function showScreen(name){
   if(typeof swpScreenChange==="function")swpScreenChange(name);
   if(name==="memory"){
     if(role==="student"&&!state)startGame();
+    else if(role==="tutor"&&!state&&!studentOn)startGame();   // no student yet: the tutor can start the game herself
     else if(state)render(state);
   }
 }
@@ -1824,13 +1826,13 @@ function enterStudent(){
 function enterTutor(){
   role="tutor"; $("clearBtn").style.display=""; T.join(room); sessionStorage.setItem("tutor-"+room,"1");
   document.body.classList.add("tutor"); hideAll();
-  $("codeShow").textContent=room; $("msg").textContent="Waiting for the student to start...";
+  $("codeShow").textContent=room; $("msg").textContent="Getting the game ready...";
   if(fresh){T.put("screen","home");T.put("table/set",0);T.put("table/childMove",true);fresh=false;
     try{const th=localStorage.getItem(THEME_KEY);if(th)T.put("theme",th);}catch(e){}
     try{const sv=JSON.parse(localStorage.getItem("bryony-weekly")||"null");if(sv)weeklyPush(sv);}catch(e){}}
   startSync();
   T.onState(s=>{if(s){state=s;render(s);}});
-  T.onPresence(on=>{$("who").textContent=on?"● Student connected":"○ Waiting for student";$("who").classList.toggle("on",on);});
+  T.onPresence(on=>{studentOn=!!on;$("who").textContent=on?"● Student connected":"○ Waiting for student";$("who").classList.toggle("on",on);});
   $("copyLink").onclick=async()=>{
     const link=studentLink();
     try{await navigator.clipboard.writeText(link);$("copyLink").textContent="Copied!";}
@@ -1896,7 +1898,10 @@ $("chips").addEventListener("click",e=>{const c=e.target.closest(".chip");if(rol
 $("codeGo").onclick=()=>joinByCode($("codeIn").value);
 $("codeIn").addEventListener("input",()=>{$("codeHint").textContent="";if($("codeIn").value.replace(/[^A-Za-z0-9]/g,"").length===4)joinByCode($("codeIn").value);});
 $("codeIn").addEventListener("keydown",e=>{if(e.key==="Enter")joinByCode($("codeIn").value);});
-$("go").onclick=()=>{$("start").classList.add("hide");T.setPresence();T.onAction(applyAction);startSync();};
+$("go").onclick=()=>{$("start").classList.add("hide");T.setPresence();T.onAction(applyAction);startSync();
+  // pick up a memory game the tutor has already started
+  T.onState(s=>{if(state||!s||s.status!=="playing"||!s.order)return;const o=Array.isArray(s.order)?s.order:Object.values(s.order);state=s;order=o.slice();ti=s.ti||0;lastStatus="playing";locked=false;if(screen==="memory"){render(state);speak(WORDS[state.target][0]);}});
+};
 $("retry").onclick=()=>{$("over").classList.add("hide");startGame();};
 $("again").onclick=()=>{$("end").classList.add("hide");startGame();};
 $("fatalBtn").onclick=()=>{location.href=location.href.split("?")[0];};
