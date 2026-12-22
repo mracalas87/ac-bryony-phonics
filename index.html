@@ -249,6 +249,53 @@ html.hack #wdLayer{background:radial-gradient(circle at 50% 45%,rgba(0,255,156,.
 html.hack #wdSub{color:#D2FFE4}
 #wdHint{margin-top:2vmin;color:#4A2A70;opacity:.75;font-weight:700}
 html.hack #wdHint{color:#D2FFE4}
+
+/* ===== Spelling test and picture writing ===== */
+.panel.tl{background:#CDEFEA;color:#0F3F3A;border-color:#7CCBC0}
+.panel.rs{background:#F9D3EA;color:#4A1038;border-color:#E08CC0}
+html.hack .panel.tl{background:#001F1F;color:#7DFFF0;border-color:#00D9C0}
+html.hack .panel.rs{background:#1F0A19;color:#FF9CE0;border-color:#FF4DC4}
+body #homeGrid{grid-template-columns:repeat(12,1fr)}
+body #homeGrid .panel{grid-column:span 3}
+body #homeGrid .panel:nth-child(n+5){grid-column:span 4}
+html.portrait body #homeGrid{grid-template-columns:repeat(2,1fr)}
+html.portrait body #homeGrid .panel{grid-column:auto}
+body[data-scr="spell"] #tableScreen{display:flex}
+#spellBar{display:none;flex:none;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;background:#EAF5FC;border:4px solid var(--edge);border-radius:12px;padding:4px 8px}
+body[data-scr="spell"] #spellBar{display:flex}
+body:not(.tutor) .stT{display:none!important}
+body.tutor .stS{display:none!important}
+#spChips{display:flex;gap:4px;flex-wrap:wrap;justify-content:center}
+#spChips .pill{min-height:30px;padding:0 10px}
+.pill.ok{background:#CFE9C9;border-color:#8DBF83;color:#1B3F14}
+.pill.retry{background:#FFE0C2;border-color:#F0A878;color:#4A2410}
+#spChips .pill.retry{background:#FFE0C2}
+#spInfoT,#spInfoS{font-weight:700;color:var(--green)}
+#spInfoT b{font-size:1.5em;color:#A8324C}
+#spInfoT small{opacity:.7;margin-left:6px}
+#spInfoS{font-size:1.15rem}
+.spBtns{display:flex;gap:6px;flex-wrap:wrap}
+#cheer{position:fixed;inset:0;z-index:64;pointer-events:none;display:flex;align-items:center;justify-content:center}
+#cheer .cb{display:flex;flex-direction:column;align-items:center;animation:chPop 1.9s ease both}
+#cheer svg{width:min(34vmin,280px);filter:drop-shadow(0 8px 10px rgba(0,0,0,.3))}
+#cheer span.t{font-weight:700;font-size:clamp(1.8rem,8vmin,4rem);color:#fff;-webkit-text-stroke:.06em #1b6b3a;paint-order:stroke fill}
+#cheer.retry span.t{-webkit-text-stroke:.06em #b5601a}
+@keyframes chPop{0%{transform:scale(0) rotate(-30deg);opacity:0}22%{transform:scale(1.18) rotate(4deg);opacity:1}38%{transform:scale(1) rotate(0)}80%{opacity:1}100%{transform:scale(1.08);opacity:0}}
+#pwScreen{display:none;flex:1;min-height:0;width:100%;max-width:980px;flex-direction:column;gap:6px;margin-top:6px}
+body[data-scr="pwrite"] #pwScreen{display:flex}
+#pwPrompt{flex:none;text-align:center;font-weight:700;color:var(--green);font-size:clamp(1rem,calc(3.2*var(--u)),1.6rem)}
+#pwFig{flex:0 0 38%;min-height:0;display:flex;align-items:center;justify-content:center;background:#fff;border:6px solid var(--edge);border-radius:14px;box-shadow:0 6px 0 rgba(31,90,133,.2);overflow:hidden}
+#pwImg{max-width:100%;max-height:100%;object-fit:contain;display:block}
+#pwNone{display:none;align-items:center;justify-content:center;text-align:center;padding:10px;color:#5F7F96;font-weight:700}
+#pwBox{flex:1;min-height:0;display:flex;flex-direction:column;background:#FFFDF8;border:6px solid var(--edge);border-radius:14px;box-shadow:0 6px 0 rgba(31,90,133,.2);overflow:hidden}
+.pwlines{position:absolute;inset:0;pointer-events:none;background-image:repeating-linear-gradient(transparent 0,transparent calc(9*var(--u) - 3px),#BFDDF0 calc(9*var(--u) - 3px),#BFDDF0 calc(9*var(--u)));background-position:0 calc(2*var(--u))}
+#pCanvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+html.hack #pwFig,html.hack #pwBox{background-color:#06150E;border-color:#0F9060;box-shadow:0 0 14px rgba(0,255,156,.25)}
+html.hack .pwlines{background-image:repeating-linear-gradient(transparent 0,transparent calc(9*var(--u) - 3px),#0F5A3A calc(9*var(--u) - 3px),#0F5A3A calc(9*var(--u)))}
+#wkImgRow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#wkImgRow input,#wkFileRow input{width:auto;font-size:1rem;border:0;padding:0}
+#wkImgPrev{max-height:70px;max-width:120px;border:2px solid var(--edge);border-radius:8px;display:none}
+#wkFileRow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:.95rem}
 .inkclear{display:none}
 body.tutor .inkclear{display:inline-block}
 .inkarea{position:relative;flex:1;min-height:0}
@@ -509,6 +556,8 @@ html.hack #swRev{background:#FFB300;color:#02110A;box-shadow:0 6px 0 #8A6000}
     <button class="panel bl" data-go="kart"><span class="ico"><svg viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(-22 50 50)"><rect x="22" y="22" width="16" height="12" rx="4" fill="#333"/><rect x="62" y="22" width="16" height="12" rx="4" fill="#333"/><rect x="22" y="66" width="16" height="12" rx="4" fill="#333"/><rect x="62" y="66" width="16" height="12" rx="4" fill="#333"/><rect x="14" y="34" width="72" height="32" rx="12" fill="#E25B7A" stroke="#4A1020" stroke-width="5"/><circle cx="46" cy="50" r="9" fill="#FFE7A8" stroke="#4A3500" stroke-width="4"/></g></svg></span><b data-hk="Hack the track">Go-kart</b><small data-hk="Race and spell the word">Drive and collect the letters</small></button>
     <button class="panel or" data-go="swipe"><span class="ico"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="40" y="14" width="46" height="64" rx="9" fill="#fff" stroke="#8A4A00" stroke-width="5" transform="rotate(10 63 46)"/><rect x="14" y="20" width="46" height="64" rx="9" fill="#FFE7A8" stroke="#8A4A00" stroke-width="5" transform="rotate(-10 37 52)"/><text x="37" y="64" font-size="30" font-weight="700" text-anchor="middle" fill="#4A3500" font-family="Arial,sans-serif" transform="rotate(-10 37 52)">ai</text><path d="M20 92h60M70 84l10 8-10 8" fill="none" stroke="#8A4A00" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 -6)"/></svg></span><b data-hk="Sort the signals">Sound swipe</b><small data-hk="Swipe each sound: known or review">Swipe cards into piles</small></button>
     <button class="panel gn" data-go="search"><span class="ico"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="6" y="8" width="64" height="64" rx="8" fill="#fff" stroke="#1B3F14" stroke-width="5"/><g font-family="Arial,sans-serif" font-weight="700" font-size="17" fill="#1B3F14" text-anchor="middle"><text x="22" y="31">c</text><text x="38" y="31">a</text><text x="54" y="31">t</text><text x="22" y="50">s</text><text x="38" y="50">u</text><text x="54" y="50">n</text><text x="22" y="67">m</text><text x="38" y="67">o</text><text x="54" y="67">p</text></g><circle cx="66" cy="62" r="18" fill="rgba(255,255,255,.55)" stroke="#1B3F14" stroke-width="6"/><path d="M79 76l16 16" stroke="#1B3F14" stroke-width="9" stroke-linecap="round"/></svg></span><b data-hk="Hack the grid">Word search</b><small data-hk="Spot every secret word">Find and colour the words</small></button>
+    <button class="panel tl" data-go="spell"><span class="ico"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="14" y="6" width="62" height="86" rx="8" fill="#fff" stroke="#0F3F3A" stroke-width="5"/><path d="M26 28h38M26 44h38M26 60h22" stroke="#7CCBC0" stroke-width="5" stroke-linecap="round"/><path d="M50 76l10 10 22-26" fill="none" stroke="#2E9B4A" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>Spelling test</b><small>Build or write the word</small></button>
+    <button class="panel rs" data-go="pwrite"><span class="ico"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="8" y="8" width="84" height="54" rx="8" fill="#fff" stroke="#4A1038" stroke-width="5"/><circle cx="70" cy="26" r="7" fill="#FFC928"/><path d="M14 56l22-24 16 16 10-10 24 18z" fill="#6BC48A"/><path d="M14 76h72M14 90h48" stroke="#E08CC0" stroke-width="5" stroke-linecap="round"/></svg></span><b>Picture writing</b><small>Write about the picture</small></button>
   </div>
   <div id="themePick"><span>Theme</span><button class="pill on" data-t="sky">Sky and blush</button><button class="pill" data-t="hack">Crypto hack</button></div>
 </div>
@@ -531,7 +580,14 @@ html.hack #swRev{background:#FFB300;color:#02110A;box-shadow:0 6px 0 #8A6000}
 </div>
 
 <div id="tableScreen">
-  <div id="board"><div id="boardHint">Drag sounds up here to build a word</div></div>
+  <div id="spellBar">
+  <div class="stT" id="spChips"></div>
+  <div class="stT" id="spInfoT"></div>
+  <div class="stT spBtns"><button class="pill" id="spSay">Say it to the student</button><button class="pill ok" id="spOk">&#10003; Correct</button><button class="pill retry" id="spRetry">Try again</button><button class="pill" id="spNext">Next word</button></div>
+  <div class="stS" id="spInfoS"></div>
+  <button class="pill stS" id="spHear">Hear the word again</button>
+</div>
+<div id="board"><div id="boardHint">Drag sounds up here to build a word</div></div>
   <div id="writeBox">
     <div class="inkhead"><span>Write the word</span><span class="inktools" id="wTools"></span></div>
     <div class="inkarea"><div class="hw"><i></i><i></i><i></i></div><canvas id="wCanvas"></canvas></div>
@@ -545,6 +601,14 @@ html.hack #swRev{background:#FFB300;color:#02110A;box-shadow:0 6px 0 #8A6000}
   <div id="tray"></div>
 </div>
 
+<div id="pwScreen">
+  <div id="pwPrompt"></div>
+  <div id="pwFig"><img id="pwImg" alt="The picture to write about"><div id="pwNone">Your tutor will add a picture for this activity.</div></div>
+  <div id="pwBox">
+    <div class="inkhead"><span>Write about the picture</span><span class="inktools" id="pTools"></span></div>
+    <div class="inkarea"><div class="pwlines"></div><canvas id="pCanvas"></canvas></div>
+  </div>
+</div>
 <div id="searchScreen">
   <div class="inkhead"><span>Find the words. Colour them in with the pen. Tap a word when found.</span><span class="inktools" id="sTools"></span></div>
   <div id="wsRow">
@@ -640,7 +704,12 @@ html.hack #swRev{background:#FFB300;color:#02110A;box-shadow:0 6px 0 #8A6000}
   <h2>This week's learning</h2>
   <label for="wkTitle">This week we are learning about:</label>
   <input id="wkTitle" maxlength="60" placeholder="for example: the split digraph a_e">
+  <label for="wkPrompt">Writing prompt for the picture activity (optional):</label>
+  <input id="wkPrompt" maxlength="120" placeholder="for example: What can you see? What do you think happens next?">
+  <label>Picture for the writing activity (optional):</label>
+  <div id="wkImgRow"><input type="file" id="wkImgFile" accept="image/*"><img id="wkImgPrev" alt=""><button class="pill end" id="wkImgDel" type="button">Remove picture</button></div>
   <label for="wkWords">Words (one per line)</label>
+  <div id="wkFileRow"><input type="file" id="wkWordsFile" accept=".txt,.csv,text/plain"> <span>or load the words from a text file</span></div>
   <textarea id="wkWords" spellcheck="false" placeholder="cake&#10;s-ee-n&#10;m-a_e-k&#10;sh-i_e-n"></textarea>
   <div id="wkHelp">Add dashes to show the sounds, like <b>s-ee-n</b> or <b>sh-ee-p</b>. For a split digraph write it with an underscore, like <b>m-a_e-k</b> (the a and e are split). Words without dashes are split automatically: check the preview below and add dashes to any that look wrong.</div>
   <div id="wkPrev"></div>
@@ -889,7 +958,8 @@ const SETS=[
   {n:"Set 2",t:["m","d","g","o","c","k"]},
   {n:"Set 3",t:["ck","e","u","r","h","b","f","l"]},
   {n:"Sounds",t:["sh","ch","th","ng","ai","ee","oa","oo"]},
-  {n:"Split",t:["a_e","e_e","i_e","o_e","u_e"]}
+  {n:"Split",t:["a_e","e_e","i_e","o_e","u_e"]},
+  {n:"Letters",t:"abcdefghijklmnopqrstuvwxyz".split("")}
 ];
 let screen="table", setIdx=0, childMove=true, tiles={}, els={}, drag=null, sendT={}, fresh=false;
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,5);
@@ -1064,18 +1134,74 @@ function celebrate(sub,say){
 let wdFirst=true;
 function wdWatch(v){if(wdFirst){wdFirst=false;return;}if(v&&v.t)celebrate(v.m||"Great work!",true);}
 $("wellBtn").onclick=()=>T.put("celebrate",{t:Date.now()});
+/*SP*/
+/* ===== Spelling test and picture writing ===== */
+let WK_LIST=[], WK_PROMPT="", WK_IMG="", spCur=null, spRes={}, spFirst={cur:true,say:true,mark:true,img:true};
+const spList=()=>WK_LIST.length?WK_LIST:DEFAULT_WORDS.map(x=>({w:x[0],p:x[1]}));
+function spRender(){
+  const L=spList();
+  $("spChips").innerHTML=L.map(x=>'<button class="pill'+(spCur&&spCur.w===x.w?' on':'')+(spRes[x.w]===1?' ok':spRes[x.w]===0?' retry':'')+'" data-w="'+x.w+'">'+x.w+(spRes[x.w]===1?' &#10003;':'')+'</button>').join("");
+  const cur=spCur&&L.find(x=>x.w===spCur.w);
+  $("spInfoT").innerHTML=cur?'Word: <b></b><small></small>':'Pick a word to test.';
+  if(cur){$("spInfoT").querySelector("b").textContent=cur.w;$("spInfoT").querySelector("small").textContent=cur.p.replace(/\|/g," \u00b7 ");}
+  $("spInfoS").textContent=cur?"Listen to your tutor. Build the word with the letter cards, or write it.":"Wait for your tutor to choose a word.";
+  ["spSay","spOk","spRetry"].forEach(id=>$(id).disabled=!cur); $("spHear").style.visibility=cur?"visible":"hidden";
+}
+function spSelect(w){
+  T.put("spell/cur",{w,t:Date.now()});
+  T.put("table/tiles",null); T.put("table/ink",null); T.put("table/inkClr",Date.now());
+  const li=SETS.findIndex(s=>s.n==="Letters"); if(li>=0)T.put("table/set",li);
+}
+function spMark(v){if(!spCur)return;T.put("spell/res/"+spCur.w,v);T.put("spell/mark",{w:spCur.w,v,t:Date.now()});}
+function spNext(){
+  const L=spList(); if(!L.length)return; let i=spCur?L.findIndex(x=>x.w===spCur.w):-1;
+  for(let k=1;k<=L.length;k++){const x=L[(i+k)%L.length];if(spRes[x.w]!==1){spSelect(x.w);return;}}
+}
+$("spChips").addEventListener("click",e=>{const b=e.target.closest("button");if(b&&role==="tutor")spSelect(b.dataset.w);});
+$("spSay").onclick=()=>T.put("spell/say",Date.now());
+$("spOk").onclick=()=>spMark(1);
+$("spRetry").onclick=()=>spMark(0);
+$("spNext").onclick=spNext;
+$("spHear").onclick=()=>{if(spCur)speak(spCur.w,true);};
+function cheer(good){
+  const old=$("cheer"); if(old)old.remove();
+  const el=document.createElement("div"); el.id="cheer"; el.className=good?"good":"retry";
+  let b=""; if(good){const cols=["#fff","#ffe066","#ff8fc0","#7fe0ff","#b58cff"];for(let i=0;i<16;i++){const a=i/16*Math.PI*2,d=26+Math.random()*14;b+='<span class="burst" style="--x:'+(Math.cos(a)*d).toFixed(1)+'vmin;--y:'+(Math.sin(a)*d).toFixed(1)+'vmin;animation-delay:.15s"><svg viewBox="0 0 40 40"><path d="M20 0q2 18 20 20-18 2-20 20-2-18-20-20 18-2 20-20z" fill="'+cols[i%5]+'"/></svg></span>';}}
+  const art=good?'<circle cx="50" cy="50" r="46" fill="#3ddc6f" stroke="#fff" stroke-width="6"/><path d="M27 52l16 16 31-35" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>':'<circle cx="50" cy="50" r="46" fill="#ff9a3d" stroke="#fff" stroke-width="6"/><path d="M69 38a24 24 0 1 0 3 18" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/><path d="M72 22v20H52z" fill="#fff"/>';
+  el.innerHTML=b+'<div class="cb"><svg viewBox="0 0 100 100" aria-hidden="true">'+art+'</svg><span class="t">'+(good?"Correct!":"Have another go!")+'</span></div>';
+  document.body.appendChild(el); setTimeout(()=>el.remove(),2000);
+  if(role==="student")speak(good?"Correct! Well done!":"Have another go!");
+}
+function spWatch(){
+  T.watch("spell/cur",v=>{spCur=v&&v.w?v:null;spRender();});
+  T.watch("spell/res",v=>{spRes=v||{};spRender();});
+  T.watch("spell/say",v=>{if(spFirst.say){spFirst.say=false;return;}if(role==="student"&&spCur)speak(spCur.w);});
+  T.watch("spell/mark",v=>{
+    if(spFirst.mark){spFirst.mark=false;return;} if(!v)return;
+    setTimeout(()=>{const L=spList();if(v.v===1&&L.length&&L.every(x=>spRes[x.w]===1))celebrate("You spelled every word!",true);else cheer(v.v===1);},50);
+  });
+  T.watch("weeklyImg",v=>{WK_IMG=v||"";pwRender();});
+}
+function pwRender(){
+  const img=$("pwImg"),none=$("pwNone");
+  if(WK_IMG){if(img.getAttribute("src")!==WK_IMG)img.src=WK_IMG;img.style.display="";none.style.display="none";}
+  else{img.removeAttribute("src");img.style.display="none";none.style.display="flex";}
+  $("pwPrompt").textContent=WK_PROMPT||"Look at the picture. Write about what you can see.";
+}
+pwRender();
 function startSync(){
   T.watch("screen",v=>showScreen(v||"home"));
   T.watch("theme",v=>applyTheme(v==="hack"));
   T.watch("kart/driver",kOnDriver);T.watch("kart/phase",kOnPhase);T.watch("kart/plan",kOnPlan);T.watch("kart/planFirst",v=>{K.planFirst=!!v;kHud();});T.watch("kart/cfg",kOnCfg);T.watch("kart/prog",kOnProg);T.watch("kart/car",kOnCar);T.watch("kart/hint",v=>{K.hint=!!v;kHud();});
   T.watch("swipe/cfg",v=>{SPW.cfg=(v&&v.set)?v:null;SPW.prev=null;SPW.prevKey="";swpRender();});T.watch("swipe/log",v=>{SPW.log=v||{};swpRender();});
   T.watch("sticker",stkRender);
+  spWatch();
   T.watch("celebrate",wdWatch);
   T.watch("weekly",applyWeekly);
   T.watch("table/set",v=>{setIdx=v||0;renderTabs();renderTray();});
   T.watch("table/childMove",v=>{childMove=v!==false;renderMoveBtn();});
   T.watch("table/tiles",onTiles);
-  inkW.sync(); inkS.sync();
+  inkW.sync(); inkS.sync(); inkP.sync();
   let sfFirst=true;
   T.watch("search/found",v=>{const was=SW.length>0&&SW.every(w=>found[w]);found=v||{};renderList();const now=SW.length>0&&SW.every(w=>found[w]);if(sfFirst){sfFirst=false;return;}if(!was&&now)celebrate("You found all the words!",true);});
 }
@@ -1145,6 +1271,7 @@ function makeInk(cv,path,colors,mode,toolsEl){
 }
 const inkW=makeInk($("wCanvas"),"table/ink",["#1B1B1B","#C0334F","#2B6CB0","#2E7A3A"],"pen",$("wTools"));
 const inkS=makeInk($("sCanvas"),"search/ink",["#FFE45C","#FF9EBB","#8FD9A8","#8FCBFF"],"hl",$("sTools"));
+const inkP=makeInk($("pCanvas"),"pw/ink",["#1B1B1B","#C0334F","#2B6CB0","#2E7A3A"],"pen",$("pTools"));
 
 
 /*THEME*/
@@ -1177,7 +1304,7 @@ function applyTheme(h){
   if(typeof kartDirty==="function")kartDirty();
   if(changed){
     if(state){$("grid").dataset.gen="";render(state);}
-    inkW.redraw();inkS.redraw();
+    inkW.redraw();inkS.redraw();inkP.redraw();
   }
 }
 $("themePick").addEventListener("click",e=>{
@@ -1520,7 +1647,7 @@ function fitStage(){
   st.style.width=W+"px"; st.style.height=H+"px"; st.style.setProperty("--u",(H/100)+"px"); st.style.setProperty("--w",(W/100)+"px");
   st.style.transform="translate("+ox+"px,"+oy+"px) scale("+s+")";
   STAGE.s=s;STAGE.ox=ox;STAGE.oy=oy;
-  requestAnimationFrame(()=>{inkW.fit();inkS.fit();});
+  requestAnimationFrame(()=>{inkW.fit();inkS.fit();inkP.fit();});
 }
 window.addEventListener("resize",fitStage);
 window.addEventListener("orientationchange",()=>setTimeout(fitStage,250));
@@ -1589,6 +1716,7 @@ function applyWeekly(v){
   let ww=list.slice(0,12);
   DEFAULT_WORDS.forEach(d=>{if(ww.length<12&&!ww.some(x=>x[0]===d[0]))ww.push(d.slice());});
   const sig=list.map(x=>x[1]).join(",");
+  WK_LIST=list.map(x=>({w:x[0],p:x[1]})); WK_PROMPT=(v&&v.prompt)||"";
   WORDS.length=0; ww.forEach(x=>WORDS.push(x));
   SW.length=0; (list.length?list.map(x=>x[0]).filter(w=>w.length<=GN):DEFAULT_SW).forEach(w=>{if(!SW.includes(w))SW.push(w);});
   SETS.length=0; DEFAULT_SETS.forEach(s=>SETS.push(s));
@@ -1596,6 +1724,7 @@ function applyWeekly(v){
   if(setIdx>=SETS.length)setIdx=0;
   let g=mkGrid(); while(!g&&SW.length>1){SW.pop();g=mkGrid();} GRID=g; drawGrid(); renderList();
   renderTabs(); renderTray();
+  spRender(); pwRender();
   const wt=$("weekTitle"), title=(v&&v.title||"").trim();
   wt.innerHTML=title?'This week we are learning about<b></b>':""; if(title)wt.querySelector("b").textContent=title; wt.classList.toggle("on",!!title);
   if(sig!==wkSig){
@@ -1615,25 +1744,37 @@ function wkPreview(){
   $("wkNote").textContent=n;
   return {words,bad};
 }
+let wkImg="";
+function wkImgShow(){const p=$("wkImgPrev");if(wkImg){p.src=wkImg;p.style.display="block";}else{p.removeAttribute("src");p.style.display="none";}$("wkImgDel").style.display=wkImg?"":"none";}
 function wkOpen(){
   let saved=null; try{saved=JSON.parse(localStorage.getItem("bryony-weekly")||"null");}catch(e){}
-  $("wkTitle").value=saved?saved.title||"":"";
+  $("wkTitle").value=saved?saved.title||"":""; $("wkPrompt").value=saved?saved.prompt||"":"";
   $("wkWords").value=saved&&saved.words?saved.words.map(x=>x.p.replace(/\|/g,"-")).join("\n"):"";
-  wkPreview(); wkPanel.classList.add("on");
+  wkImg=saved&&saved.img||""; wkImgShow(); wkPreview(); wkPanel.classList.add("on");
 }
 function weeklyPush(obj){
-  T.put("weekly",obj); T.put("table/set",0);
+  T.put("weekly",obj?{title:obj.title||"",words:obj.words||[],prompt:obj.prompt||"",n:obj.n||Date.now()}:null);
+  T.put("weeklyImg",obj&&obj.img?obj.img:null);
+  T.put("table/set",0);
   T.put("search/found",null); T.put("search/ink",null); T.put("search/inkClr",Date.now());
 }
 $("weeklyBtn").onclick=wkOpen;
 $("wkClose").onclick=()=>wkPanel.classList.remove("on");
 $("wkWords").addEventListener("input",wkPreview);
+$("wkWordsFile").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{$("wkWords").value=t.replace(/\r/g,"").replace(/[,;]+/g,"\n").trim();wkPreview();});e.target.value="";});
+$("wkImgFile").addEventListener("change",e=>{
+  const f=e.target.files[0]; if(!f)return; e.target.value="";
+  const fr=new FileReader();
+  fr.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,1100/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext("2d").drawImage(im,0,0,c.width,c.height);wkImg=c.toDataURL("image/jpeg",.82);wkImgShow();};im.onerror=()=>{$("wkNote").textContent="That file could not be read as a picture.";};im.src=fr.result;};
+  fr.readAsDataURL(f);
+});
+$("wkImgDel").onclick=()=>{wkImg="";wkImgShow();};
 $("wkSave").onclick=()=>{
   const {words}=wkPreview();
-  const title=$("wkTitle").value.trim();
-  if(!words.length&&!title){$("wkNote").textContent="Type some words or a title first.";return;}
-  const obj={title,words:words.map(x=>({w:x.w,p:x.p})),n:Date.now()};
-  try{localStorage.setItem("bryony-weekly",JSON.stringify(obj));}catch(e){}
+  const title=$("wkTitle").value.trim(), prompt=$("wkPrompt").value.trim();
+  if(!words.length&&!title&&!wkImg){$("wkNote").textContent="Type some words, a title or add a picture first.";return;}
+  const obj={title,prompt,img:wkImg,words:words.map(x=>({w:x.w,p:x.p})),n:Date.now()};
+  try{localStorage.setItem("bryony-weekly",JSON.stringify(obj));}catch(e){try{const o2=Object.assign({},obj,{img:""});localStorage.setItem("bryony-weekly",JSON.stringify(o2));}catch(e2){}}
   weeklyPush(obj); wkPanel.classList.remove("on");
 };
 $("wkReset").onclick=()=>{
