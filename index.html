@@ -295,6 +295,18 @@ body.tutor .stS{display:none!important}
 #pwScreen{display:none;flex:1;min-height:0;width:100%;max-width:980px;flex-direction:column;gap:6px;margin-top:6px}
 body[data-scr="pwrite"] #pwScreen{display:flex}
 #pwTop{flex:none;display:flex;gap:12px;align-items:center}
+#pwCar{flex:none;display:flex;flex-direction:column;align-items:center;gap:4px}
+#pwRow{display:flex;align-items:center;gap:6px}
+.pwArrow{width:calc(7*var(--u));height:calc(7*var(--u));min-width:40px;min-height:40px;border-radius:50%;border:4px solid var(--edge);background:#FFFDF8;color:var(--green);font-size:1.1rem;font-weight:700;cursor:pointer;padding:0;display:none;align-items:center;justify-content:center}
+.pwArrow:active{transform:scale(.92)}
+#pwCar.multi .pwArrow{display:flex}
+#pwDots{display:none;gap:7px;align-items:center}
+#pwCar.multi #pwDots{display:flex}
+#pwDots i{width:13px;height:13px;border-radius:50%;background:#BFDDF0;border:2px solid var(--edge);cursor:pointer}
+#pwDots i.on{background:var(--green);border-color:var(--green);transform:scale(1.25)}
+html.hack .pwArrow{background:#0B2218;color:#00FF9C;border-color:#0F9060}
+html.hack #pwDots i{background:#06150E;border-color:#0F9060}
+html.hack #pwDots i.on{background:#00FF9C}
 #pwPrompt{flex:1;font-weight:700;color:var(--green);font-size:clamp(1.05rem,calc(3.6*var(--u)),1.7rem);line-height:1.25}
 #pwFig{flex:none;width:calc(30*var(--u));height:calc(19*var(--u));display:flex;align-items:center;justify-content:center;background:#fff;border:5px solid var(--edge);border-radius:12px;box-shadow:0 5px 0 rgba(31,90,133,.2);overflow:hidden;cursor:zoom-in}
 #pwFig:active{transform:scale(.97)}
@@ -312,7 +324,11 @@ html.hack #pwFig,html.hack #pwBox{background-color:#06150E;border-color:#0F9060;
 html.hack .pwlines{background-image:repeating-linear-gradient(transparent 0,transparent calc(7.2*var(--u) - 3px),#0F5A3A calc(7.2*var(--u) - 3px),#0F5A3A calc(7.2*var(--u)))}
 #wkImgRow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 #wkImgRow input,#wkFileRow input{width:auto;font-size:1rem;border:0;padding:0}
-#wkImgPrev{max-height:70px;max-width:120px;border:2px solid var(--edge);border-radius:8px;display:none}
+#wkThumbs{display:flex;gap:8px;flex-wrap:wrap}
+#wkThumbs div{position:relative}
+#wkThumbs img{height:70px;max-width:120px;object-fit:cover;border:2px solid var(--edge);border-radius:8px;display:block}
+#wkThumbs button{position:absolute;top:-8px;right:-8px;width:24px;height:24px;border-radius:50%;border:2px solid var(--red);background:#fff;color:var(--red);font-weight:700;line-height:1;cursor:pointer;padding:0}
+#wkImgHint{font-size:.9rem;opacity:.75}
 #wkFileRow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:.95rem}
 .inkclear{display:none}
 body.tutor .inkclear{display:inline-block}
@@ -638,7 +654,7 @@ html.hack #swRev{background:#FFB300;color:#02110A;box-shadow:0 6px 0 #8A6000}
 </div>
 
 <div id="pwScreen">
-  <div id="pwTop"><div id="pwFig" title="Tap to see the picture bigger"><img id="pwImg" alt="The picture to write about"><div id="pwNone">No picture yet</div></div><div id="pwPrompt"></div></div>
+  <div id="pwTop"><div id="pwCar"><div id="pwRow"><button class="pwArrow" id="pwPrev" aria-label="Previous picture">&#9664;</button><div id="pwFig" title="Tap to see the picture bigger"><img id="pwImg" alt="The picture to write about"><div id="pwNone">No picture yet</div></div><button class="pwArrow" id="pwNext" aria-label="Next picture">&#9654;</button></div><div id="pwDots"></div></div><div id="pwPrompt"></div></div>
   <div id="pwBox">
     <div class="inkhead"><span>Write about the picture</span><span class="inktools" id="pTools"></span></div>
     <div class="inkarea"><div class="pwlines"></div><canvas id="pCanvas"></canvas></div>
@@ -742,7 +758,8 @@ html.hack #swRev{background:#FFB300;color:#02110A;box-shadow:0 6px 0 #8A6000}
   <label for="wkPrompt">Writing prompt for the picture activity (optional):</label>
   <input id="wkPrompt" maxlength="120" placeholder="for example: What can you see? What do you think happens next?">
   <label>Picture for the writing activity (optional):</label>
-  <div id="wkImgRow"><input type="file" id="wkImgFile" accept="image/*"><img id="wkImgPrev" alt=""><button class="pill end" id="wkImgDel" type="button">Remove picture</button></div>
+  <div id="wkImgRow"><input type="file" id="wkImgFile" accept="image/*" multiple><span id="wkImgHint">You can choose several pictures (up to 6).</span></div>
+  <div id="wkThumbs"></div>
   <label for="wkWords">Words (one per line)</label>
   <div id="wkFileRow"><input type="file" id="wkWordsFile" accept=".txt,.csv,text/plain"> <span>or load the words from a text file</span></div>
   <textarea id="wkWords" spellcheck="false" placeholder="cake&#10;s-ee-n&#10;m-a_e-k&#10;sh-i_e-n"></textarea>
@@ -1175,7 +1192,7 @@ function wdWatch(v){if(wdFirst){wdFirst=false;return;}if(v&&v.t)celebrate(v.m||"
 $("wellBtn").onclick=()=>T.put("celebrate",{t:Date.now()});
 /*SP*/
 /* ===== Spelling test and picture writing ===== */
-let WK_LIST=[], WK_PROMPT="", WK_IMG="", spCur=null, spRes={}, spFirst={cur:true,say:true,mark:true,img:true};
+let WK_LIST=[], WK_PROMPT="", WK_IMGS=[], PW_PICK=0, spCur=null, spRes={}, spFirst={cur:true,say:true,mark:true,img:true};
 const spList=()=>WK_LIST.length?WK_LIST:DEFAULT_WORDS.map(x=>({w:x[0],p:x[1]}));
 function spRender(){
   const L=spList();
@@ -1218,17 +1235,25 @@ function spWatch(){
     if(spFirst.mark){spFirst.mark=false;return;} if(!v)return;
     setTimeout(()=>{const L=spList();if(v.v===1&&L.length&&L.every(x=>spRes[x.w]===1))celebrate("You spelled every word!",true);else cheer(v.v===1);},50);
   });
-  T.watch("weeklyImg",v=>{WK_IMG=v||"";pwRender();});
+  T.watch("weeklyImg",v=>{WK_IMGS=Array.isArray(v)?v.filter(Boolean):(v&&typeof v==="object"?Object.values(v).filter(Boolean):(v?[v]:[]));pwRender();});
+  T.watch("pw/pick",v=>{PW_PICK=+v||0;pwRender();});
 }
+const pwCur=()=>WK_IMGS.length?WK_IMGS[Math.min(Math.max(PW_PICK,0),WK_IMGS.length-1)]:"";
 function pwRender(){
-  const img=$("pwImg"),none=$("pwNone");
-  if(WK_IMG){if(img.getAttribute("src")!==WK_IMG)img.src=WK_IMG;img.style.display="";none.style.display="none";}
+  const img=$("pwImg"),none=$("pwNone"),cur=pwCur(),n=WK_IMGS.length,i=Math.min(Math.max(PW_PICK,0),Math.max(n-1,0));
+  if(cur){if(img.getAttribute("src")!==cur)img.src=cur;img.style.display="";none.style.display="none";}
   else{img.removeAttribute("src");img.style.display="none";none.style.display="flex";}
-  $("pwPrompt").textContent=WK_PROMPT||"Look at the picture. Write about what you can see.";
+  $("pwCar").classList.toggle("multi",n>1);
+  $("pwDots").innerHTML=WK_IMGS.map((_,k)=>'<i data-k="'+k+'" class="'+(k===i?"on":"")+'"></i>').join("");
+  $("pwPrompt").textContent=WK_PROMPT||(n>1?"Look at the pictures. Choose the one you like best, then write about it.":"Look at the picture. Write about what you can see.");
 }
+function pwGo(k){const n=WK_IMGS.length;if(n<2)return;T.put("pw/pick",((k%n)+n)%n);}
+$("pwPrev").onclick=e=>{e.stopPropagation();pwGo(PW_PICK-1);};
+$("pwNext").onclick=e=>{e.stopPropagation();pwGo(PW_PICK+1);};
+$("pwDots").addEventListener("click",e=>{const d=e.target.closest("i");if(d)pwGo(+d.dataset.k);});
 pwRender();
 let pwZT=0;
-function pwZoom(on){const z=$("pwZoom");clearTimeout(pwZT);if(on&&WK_IMG){z.querySelector("img").src=WK_IMG;z.classList.add("on");pwZT=setTimeout(()=>pwZoom(false),5000);}else z.classList.remove("on");}
+function pwZoom(on){const z=$("pwZoom");clearTimeout(pwZT);if(on&&pwCur()){z.querySelector("img").src=pwCur();z.classList.add("on");pwZT=setTimeout(()=>pwZoom(false),5000);}else z.classList.remove("on");}
 $("pwFig").addEventListener("click",()=>pwZoom(true));
 $("pwZoom").addEventListener("click",()=>pwZoom(false));
 (function(){const A="abcdefghijklmnopqrstuvwxyz";[["spL",A.slice(0,13)],["spR",A.slice(13)]].forEach(([id,s])=>{const box=$(id);[...s].forEach(l=>{const el=document.createElement("div");el.className="tile "+kind(l);el.textContent=l;el.addEventListener("pointerdown",e=>fromTray(l,e));box.appendChild(el);});});})();
@@ -1793,17 +1818,19 @@ function wkPreview(){
   $("wkNote").textContent=n;
   return {words,bad};
 }
-let wkImg="";
-function wkImgShow(){const p=$("wkImgPrev");if(wkImg){p.src=wkImg;p.style.display="block";}else{p.removeAttribute("src");p.style.display="none";}$("wkImgDel").style.display=wkImg?"":"none";}
+let wkImgs=[];
+function wkImgShow(){const box=$("wkThumbs");box.innerHTML="";wkImgs.forEach((s,k)=>{const d=document.createElement("div"),im=document.createElement("img"),x=document.createElement("button");im.src=s;im.alt="Picture "+(k+1);x.type="button";x.textContent="\u00d7";x.title="Remove this picture";x.onclick=()=>{wkImgs.splice(k,1);wkImgShow();};d.appendChild(im);d.appendChild(x);box.appendChild(d);});}
 function wkOpen(){
   let saved=null; try{saved=JSON.parse(localStorage.getItem("bryony-weekly")||"null");}catch(e){}
   $("wkTitle").value=saved?saved.title||"":""; $("wkPrompt").value=saved?saved.prompt||"":"";
   $("wkWords").value=saved&&saved.words?saved.words.map(x=>x.p.replace(/\|/g,"-")).join("\n"):"";
-  wkImg=saved&&saved.img||""; wkImgShow(); wkPreview(); wkPanel.classList.add("on");
+  wkImgs=saved?(Array.isArray(saved.imgs)?saved.imgs.slice():(saved.img?[saved.img]:[])):[]; wkImgShow(); wkPreview(); wkPanel.classList.add("on");
 }
 function weeklyPush(obj){
   T.put("weekly",obj?{title:obj.title||"",words:obj.words||[],prompt:obj.prompt||"",n:obj.n||Date.now()}:null);
-  T.put("weeklyImg",obj&&obj.img?obj.img:null);
+  const _im=obj?(obj.imgs&&obj.imgs.length?obj.imgs:(obj.img?[obj.img]:[])):[];
+  T.put("weeklyImg",_im.length?_im:null);
+  T.put("pw/pick",0);
   T.put("table/set",0);
   T.put("search/found",null); T.put("search/ink",null); T.put("search/inkClr",Date.now());
 }
@@ -1811,19 +1838,20 @@ $("weeklyBtn").onclick=wkOpen;
 $("wkClose").onclick=()=>wkPanel.classList.remove("on");
 $("wkWords").addEventListener("input",wkPreview);
 $("wkWordsFile").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{$("wkWords").value=t.replace(/\r/g,"").replace(/[,;]+/g,"\n").trim();wkPreview();});e.target.value="";});
-$("wkImgFile").addEventListener("change",e=>{
-  const f=e.target.files[0]; if(!f)return; e.target.value="";
-  const fr=new FileReader();
-  fr.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,1100/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext("2d").drawImage(im,0,0,c.width,c.height);wkImg=c.toDataURL("image/jpeg",.82);wkImgShow();};im.onerror=()=>{$("wkNote").textContent="That file could not be read as a picture.";};im.src=fr.result;};
-  fr.readAsDataURL(f);
+function wkReadImg(f){return new Promise(res=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext("2d").drawImage(im,0,0,c.width,c.height);res(c.toDataURL("image/jpeg",.78));};im.onerror=()=>res("");im.src=fr.result;};fr.onerror=()=>res("");fr.readAsDataURL(f);});}
+$("wkImgFile").addEventListener("change",async e=>{
+  const files=[...e.target.files]; e.target.value=""; if(!files.length)return;
+  let bad=0,over=0;
+  for(const f of files){if(wkImgs.length>=6){over++;continue;}const d=await wkReadImg(f);if(d)wkImgs.push(d);else bad++;}
+  wkImgShow();
+  $("wkNote").textContent=(bad?bad+" file(s) could not be read as pictures. ":"")+(over?"Only 6 pictures can be used, so "+over+" were left out.":"");
 });
-$("wkImgDel").onclick=()=>{wkImg="";wkImgShow();};
 $("wkSave").onclick=()=>{
   const {words}=wkPreview();
   const title=$("wkTitle").value.trim(), prompt=$("wkPrompt").value.trim();
-  if(!words.length&&!title&&!wkImg){$("wkNote").textContent="Type some words, a title or add a picture first.";return;}
-  const obj={title,prompt,img:wkImg,words:words.map(x=>({w:x.w,p:x.p})),n:Date.now()};
-  try{localStorage.setItem("bryony-weekly",JSON.stringify(obj));}catch(e){try{const o2=Object.assign({},obj,{img:""});localStorage.setItem("bryony-weekly",JSON.stringify(o2));}catch(e2){}}
+  if(!words.length&&!title&&!wkImgs.length){$("wkNote").textContent="Type some words, a title or add a picture first.";return;}
+  const obj={title,prompt,imgs:wkImgs.slice(),words:words.map(x=>({w:x.w,p:x.p})),n:Date.now()};
+  try{localStorage.setItem("bryony-weekly",JSON.stringify(obj));}catch(e){try{const o2=Object.assign({},obj,{imgs:[]});localStorage.setItem("bryony-weekly",JSON.stringify(o2));}catch(e2){}}
   weeklyPush(obj); wkPanel.classList.remove("on");
 };
 $("wkReset").onclick=()=>{
