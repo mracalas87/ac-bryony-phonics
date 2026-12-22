@@ -520,6 +520,7 @@ body.tutor #swTutor{display:flex}
 .swc.wh .swt{color:#000}
 .swc.wh .swimg{background:none;padding:0;box-shadow:none!important;border-radius:0}
 .swc.wh .sws{color:#000}
+.swt:not(.word){font-family:"Andika","Verdana",sans-serif}
 .swt.word{font-size:clamp(3rem,calc(16*var(--u)),6rem)}
 .swt .gap{display:inline-block;width:.7em;height:.9em;border:5px dashed currentColor;border-radius:10px;opacity:.5}
 .swh{font-size:clamp(1.3rem,calc(4.4*var(--u)),2.1rem);font-weight:400;opacity:.95;text-align:center;padding:0 12px;line-height:1.3}
@@ -544,6 +545,9 @@ body:not(.tutor) #swDone .tonly{display:none}
 html.hack .swPile.ok{background:#002A1C;border-color:#00FF9C;color:#7DFFC6}
 html.hack .swPile.rv{background:#1F1B00;border-color:#FFD400;color:#FFE55C}
 html.hack .swStack i{background:#06150E}
+html.hack body[data-scr="swipe"] #stage::after,html.hack body[data-scr="swipe"] #stage{background-image:none}
+html.hack body[data-scr="swipe"] #stage::after{display:none}
+html.hack #swCard.wh,html.hack .swc.wh{background:#fff!important;border-color:#d5dde5!important;box-shadow:0 8px 0 rgba(0,0,0,.15)!important;color:#000!important}
 html.hack .swc{background:#06150E;border-color:#0F9060;box-shadow:0 0 14px rgba(0,255,156,.25)}
 html.hack .swc.back.b1,html.hack .swc.back.b2{background:#082015}
 html.hack #swCard.v{background:#2A2400;border-color:#FFD400;color:#FFE55C}
@@ -1658,7 +1662,7 @@ function swpSet(set,ids){
 }
 $("swTutor").addEventListener("click",e=>{const b=e.target.closest("[data-set]");if(b)swpSet(b.dataset.set);});
 $("swRestart").onclick=()=>{if(SPW.cfg)swpSet(SPW.cfg.set,SPW.cfg.ids);};
-$("swFlip").onclick=()=>{if(role!=="tutor"||!SPW.cur||!SPW.cur.img)return;T.put("swipe/flip",SPW.flip===SPW.cur.id?"":SPW.cur.id);};
+$("swFlip").onclick=()=>{if(!SPW.cur||!SPW.cur.img)return;T.put("swipe/flip",SPW.flip===SPW.cur.id?"":SPW.cur.id);};
 $("swUndo").onclick=()=>{if(role!=="tutor")return;const ks=Object.keys(SPW.log||{}).sort();if(ks.length)T.put("swipe/log/"+ks[ks.length-1],null);};
 $("swOk").onclick=()=>swpCommit("L",-160);
 $("swRev").onclick=()=>swpCommit("R",160);
@@ -1673,7 +1677,7 @@ swCardEl.addEventListener("pointermove",e=>{
 const swUp=e=>{
   if(!swDrag||e.pointerId!==swDrag.id)return;const d=swDrag;swDrag=null;
   if(Math.abs(d.dx)>110)swpCommit(d.dx<0?"L":"R",d.dx);
-  else{swCardEl.style.transition="transform .25s";swCardEl.style.transform="";swCardEl.style.setProperty("--l",0);swCardEl.style.setProperty("--r",0);if(!d.moved&&SPW.cur&&SPW.cur.k==="w")speak(SPW.cur.s,true);}
+  else{swCardEl.style.transition="transform .25s";swCardEl.style.transform="";swCardEl.style.setProperty("--l",0);swCardEl.style.setProperty("--r",0);if(!d.moved&&SPW.cur){if(SPW.cur.k==="w")speak(SPW.cur.s,true);else if(SPW.cur.img)T.put("swipe/flip",SPW.flip===SPW.cur.id?"":SPW.cur.id);}}
 };
 swCardEl.addEventListener("pointerup",swUp);swCardEl.addEventListener("pointercancel",swUp);
 window.addEventListener("keydown",e=>{if(document.body.dataset.scr!=="swipe")return;if(e.key==="ArrowLeft"){swpCommit("L",-160);}else if(e.key==="ArrowRight"){swpCommit("R",160);}});
